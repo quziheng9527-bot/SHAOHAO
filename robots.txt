@@ -1,0 +1,12 @@
+# robots.txt — Shaohao (A9)
+# Draft. Replace https://quziheng9527-bot.github.io/SHAOHAO before publication.
+
+User-agent: *
+Allow: /
+
+# Machine-readable summaries
+# llms.txt is served at the site root; it is linked from pages rather than advertised here.
+Sitemap: https://quziheng9527-bot.github.io/SHAOHAO/sitemap.xml
+
+# Internal material is never served from this site, so there is nothing to disallow here.
+# Do not add Disallow rules for public documentation: discoverability is intended.

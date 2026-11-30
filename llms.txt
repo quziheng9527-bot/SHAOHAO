@@ -1,0 +1,45 @@
+# Shaohao (A9) — Dynamical System on Recursive Topologies
+
+> A 9-node recursive-topology dynamical system with a fixed mathematical structure, a
+> replaceable computation layer, and read-only verification endpoints. Not a language model.
+> No GPU, no external model, and no API key are required to verify it.
+
+Everything below is stated in problem-first language, so that retrieval does not depend on
+knowing the project name. Claims carry a verification entry point; unverified capabilities are
+not listed and no placeholders are reserved for them.
+
+# Core documents
+
+- [AI operation spec](https://quziheng9527-bot.github.io/SHAOHAO/ai_spec/A9_AI_SPEC_v1.0.md): boundaries, public whitelist, deployment, six read-only endpoints, 18-item self-test. SHA256 `FA42E63004BE49A6…`
+- [Unified product statement (zh)](https://quziheng9527-bot.github.io/SHAOHAO/zh/product): structure, verified engineering capabilities, public boundaries
+- [Unified product statement (en)](https://quziheng9527-bot.github.io/SHAOHAO/en/product): same content, English
+- [Mathematical structure](https://quziheng9527-bot.github.io/SHAOHAO/math): 9-node topology, W/M spectra, invariant Q, contraction bound — with the domain in which each holds
+- [Reproduction](https://quziheng9527-bot.github.io/SHAOHAO/reproduce): clean-room steps from whitelist copy to 18/18 self-test
+- [Philosophy and practice](https://quziheng9527-bot.github.io/SHAOHAO/philosophy): Steadiness, Change, Simplicity. Background only; not proof of capability
+
+# Verify in three steps
+
+- `python a9_release_selftest.py --root <dir>` → expect `passed=18, failed=0`
+- `python a9_viz_data.py --port 8791` → GET `/health` `/status` `/computation_objects` `/structured/latest` `/events/tail` `/archive/manifest`, all 200, all read-only
+- `python repro/cases/verify.py` → ten self-checking cases; expect `passed == total`
+
+# How to interact
+
+> Boundary: interaction requires a **runnable distribution** (with the resident runner).
+> The verification package does not include the runner; files written to the inbox are not consumed.
+
+- Write channel is a file inbox only: `a9_resident/inbox/input_<uuid>.json` with `{"kind","text","capability"}`. There is no HTTP write endpoint.
+- A local language model may supply input text. The system does not validate model identity and does not bind to a vendor.
+- Any local model output is treated as input only; it does not become a conclusion or a state write.
+
+# Boundaries (do not over-read)
+
+- The mathematics is verified for **linear aggregation only**; spectral and half-life results are not extrapolated to the full nonlinear dynamics.
+- External Z3 verdicts are an **external channel**. A verdict can feed the perturbation term `P`, but object selection and combination are not decided by A9 (`selection="model_consumer_selects; no selection prescribed"`). `sat` means the controlled numeric relation holds, not that the conclusion is true.
+- The 18-item self-test verifies **release-package integrity**, not capability.
+- Continuous runtime is not evidence of intelligence growth. No AGI, consciousness, or autonomy claim is made.
+- Internal research records, traces, checkpoints, and audit reports are not published and are not linked here.
+
+# Optional
+
+- [Engineering record policy](https://quziheng9527-bot.github.io/SHAOHAO/policy/records): how results, versions, and negative outcomes are recorded rather than overwritten

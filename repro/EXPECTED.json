@@ -1,0 +1,156 @@
+{
+    "$comment":  "黄金值。verify.py 会用实际输出与这些值对照；任何不符即视为包损坏或环境不一致。",
+    "verify":  {
+                   "passed":  10,
+                   "total":  10
+               },
+    "contraction":  {
+                        "row_sum_max_err":  0.0,
+                        "detailed_balance_max_err":  0.0,
+                        "stationary_max_err":  2.2204460492503131E-16,
+                        "spectrum":  [
+                                         1.0,
+                                         0.775,
+                                         0.775,
+                                         0.731066,
+                                         0.731066,
+                                         0.625,
+                                         0.625,
+                                         0.518934,
+                                         0.518934
+                                     ],
+                        "max_imag":  0.0,
+                        "lambda_max_nonunit":  0.775,
+                        "contraction_bound":  0.600625,
+                        "pi_center":  0.2
+                    },
+    "moments":  {
+                    "sets_tested":  200,
+                    "squared_mismatch":  0,
+                    "quartic_mismatch":  0
+                },
+    "verdicts":  {
+                     "entailed":  "ENTAILED",
+                     "refuted":  "REFUTED",
+                     "inconsistent":  "INCONSISTENT",
+                     "underdetermined":  "UNDERDETERMINED"
+                 },
+    "directed_spectrum":  {
+                              "directed_cycle":  {
+                                                     "symmetrizable":  false,
+                                                     "raw_max_imag":  0.984807753012,
+                                                     "reconstruction_err":  1.0
+                                                 },
+                              "reversible_case":  {
+                                                      "symmetrizable":  true,
+                                                      "detailed_balance_max_err":  0.0,
+                                                      "reconstruction_err":  0.0
+                                                  }
+                          },
+    "vanishing_sum_counts":  {
+                                 "Z24_choose_8":  639,
+                                 "prime_power_tests":  41,
+                                 "prime_power_mismatches":  0,
+                                 "Z6_poly":  [
+                                                 1,
+                                                 0,
+                                                 3,
+                                                 2,
+                                                 3,
+                                                 0,
+                                                 1
+                                             ],
+                                 "P4_t8":  639,
+                                 "Z27_choose_9":  84,
+                                 "P4_coefficients_0_24":  {
+                                                              "value":  [
+                                                                            1,
+                                                                            0,
+                                                                            12,
+                                                                            8,
+                                                                            66,
+                                                                            72,
+                                                                            244,
+                                                                            288,
+                                                                            639,
+                                                                            704,
+                                                                            1152,
+                                                                            1104,
+                                                                            1420,
+                                                                            1104,
+                                                                            1152,
+                                                                            704,
+                                                                            639,
+                                                                            288,
+                                                                            244,
+                                                                            72,
+                                                                            66,
+                                                                            8,
+                                                                            12,
+                                                                            0,
+                                                                            1
+                                                                        ],
+                                                              "Count":  25
+                                                          }
+                             },
+    "feedback_checks":  {
+                            "two_opposite_pairs_all_minus_one":  true,
+                            "exact_zero_configs":  639,
+                            "exact_zero_share":  0.0008688309940160795,
+                            "spectral_reconstruction_matches":  true,
+                            "r_equals_rank":  true
+                        },
+    "quantized_phase":  {
+                            "configs":  735471,
+                            "uniform_config_deviation_lt":  1E-12,
+                            "max_deviation":  6.57811602252011,
+                            "median_deviation":  1.965925826289067,
+                            "p95_deviation":  3.9908698526713975,
+                            "share_below_0.01":  0.0008688309940160795
+                        },
+    "cosine_rank2":  {
+                         "sum_of_8_roots_real_is_zero":  true,
+                         "sum_of_8_roots_imag_is_zero":  true,
+                         "pairwise_real_sum_excluding_self":  [
+                                                                  "-1",
+                                                                  "0"
+                                                              ],
+                         "pairwise_equals_minus_one":  true,
+                         "float_max_abs_err_lt":  1E-12
+                     },
+    "finite_time_consensus":  {
+                                  "n8":  {
+                                             "consensus":  true,
+                                             "deviation":  "0"
+                                         },
+                                  "n16":  {
+                                              "consensus":  true,
+                                              "deviation":  "0"
+                                          },
+                                  "n6":  {
+                                             "consensus":  false,
+                                             "deviation":  "1/12"
+                                         },
+                                  "n9":  {
+                                             "consensus":  false,
+                                             "deviation":  "7/144"
+                                         },
+                                  "n12":  {
+                                              "consensus":  false,
+                                              "deviation":  "1/24"
+                                          }
+                              },
+    "vanishing_predicate":  {
+                                "exhaustive":  {
+                                                   "m4":  0,
+                                                   "m8":  0,
+                                                   "m9":  0,
+                                                   "m16":  0
+                                               },
+                                "sampled":  {
+                                                "m25":  0,
+                                                "m27":  0,
+                                                "m32":  0
+                                            }
+                            }
+}

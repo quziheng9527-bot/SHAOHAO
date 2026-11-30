@@ -1,0 +1,196 @@
+# 机器可读能力清单（草案 · 未发布）
+# 规则：每条 claim 必须带 verify 命令、golden 值与 limit；缺少 limit 的条目视为无效。
+
+schema: a9.repro.capabilities/1
+pack_version: 2026-11-28
+status: DRAFT_HOLD
+
+entry:
+  command: "python cases/verify.py"
+  expect: {passed: 10, total: 10, exit_code: 0}
+  runtime: {python: "3.12", network: false, gpu: false}
+
+capabilities:
+  - id: contraction_bound
+    claim_zh: "9 节点非对称行随机算子的谱为实数，最大非单位特征值 0.775，其平方 0.600625 是 Q⊥ 上的精确收缩界"
+    claim_en: "The 9-node non-symmetric row-stochastic operator has a real spectrum; lambda_max(Q_perp) = 0.775 and its square 0.600625 is the exact contraction bound on Q_perp."
+    verify: cases/case1_contraction.py
+    golden:
+      detailed_balance_max_err: 0.0
+      spectrum: [1.0, 0.775, 0.775, 0.731066, 0.731066, 0.625, 0.625, 0.518934, 0.518934]
+      contraction_bound: 0.600625
+      pi_center: 0.2
+    limit: "线性聚合；近不动点。Dobrushin 系数是另一个量（0.85），不可互换。"
+    deps: [numpy]
+
+  - id: distance_moment_identity
+    claim_zh: "平方与四次距离的矩恒等式与逐点求和逐位相等（整数域）"
+    claim_en: "Squared- and quartic-distance moment identities match point-by-point summation bit-for-bit over integers."
+    verify: cases/case2_moments.py
+    golden: {sets_tested: 200, squared_mismatch: 0, quartic_mismatch: 0}
+    limit: "n<=32 时 scipy cdist 更快（约 2x）；矩方法在 n>=128 才占优（实测交叉点）。"
+    deps: []
+
+  - id: verdict_taxonomy
+    claim_zh: "四态判定：ENTAILED / REFUTED / INCONSISTENT / UNDERDETERMINED"
+    claim_en: "Four-state verdict taxonomy including INCONSISTENT and explicit UNDERDETERMINED."
+    verify: cases/case3_verdicts.py
+    golden: {entailed: ENTAILED, refuted: REFUTED, inconsistent: INCONSISTENT, underdetermined: UNDERDETERMINED}
+    limit: "求解由 Z3 完成；本条目只主张判定分类与拒绝语义。"
+    deps: [z3-solver]
+
+  - id: directed_spectrum_boundary
+    claim_zh: "有向图可用加权相似变换得到实谱，当且仅当链可逆（细致平衡成立）"
+    claim_en: "A directed operator admits a weighted similarity transform to a symmetric one iff the chain is reversible."
+    verify: cases/case4_directed_spectrum.py
+    golden:
+      directed_cycle: {symmetrizable: false, raw_max_imag: 0.984808, reconstruction_err: 1.0}
+      reversible_case: {symmetrizable: true, detailed_balance_max_err: 0.0, reconstruction_err: 0.0}
+    limit: "只给判据，不提供完整有向图傅里叶基实现。不可逆图需另用非可逆谱理论。"
+    deps: [numpy]
+
+  - id: finite_time_consensus_exact
+    claim_zh: "有限时间一致性 W^(τ-1)…W^(0)=J/n 的精确有理判定；n=2^k 成立，非 2 的幂不成立"
+    claim_en: "Exact rational check of finite-time consensus; holds for n=2^k, fails otherwise for one-peer exponential graphs."
+    verify: cases/case5_finite_time_consensus.py
+    golden:
+      n8: {consensus: true, deviation: "0"}
+      n16: {consensus: true, deviation: "0"}
+      n6: {consensus: false, deviation: "1/12"}
+      n9: {consensus: false, deviation: "7/144"}
+      n12: {consensus: false, deviation: "1/24"}
+    limit: "只能验证给定序列；不能合成任意 n 的构造，也不能给出理论证明。"
+    deps: []
+  - id: cosine_rank2_exact_minus_one
+    claim_zh: "8 个等间距单位根的两两乘积之和实部精确为 −1；浮点实现 200 组随机相位最大误差 1.2e-14"
+    claim_en: "Pairwise products of 8 equally spaced roots of unity sum to exactly -1 in the real part; float implementation max error 1.2e-14 over 200 random phase sets."
+    verify: cases/case6_cosine_rank2.py
+    golden:
+      exact_pairwise_equals_minus_one: true
+      float_max_abs_err: 1.2212453270876722e-14
+      float_random_sets: 200
+    limit: "等间距前提；非等间距不保证 −1；浮点判定容差 1e-9。"
+    deps: [numpy]
+
+  - id: quantized_phase_fragility
+    claim_zh: "24 槽位量化下穷举 735,471 种配置：仅 0.0869% 落在 0.01 内；均匀配置偏差 8.9e-16，中位偏差 1.97"
+    claim_en: "Under 24-slot quantization, exhaustive 735,471 configs: only 0.0869% within 0.01 of -1; uniform config deviation 8.9e-16, median 1.97."
+    verify: cases/case7_quantized_phase.py
+    golden:
+      configs: 735471
+      share_below_0.01: 0.0008688309940160795
+      uniform_config_deviation: 8.881784197001252e-16
+      median_deviation: 1.965925826289067
+    limit: "仅 24 槽位量化；不可外推到其他槽位数。"
+    deps: [numpy]
+
+  - id: feedback_checks_three_way
+    claim_zh: "三条独立检查：等间距非必要条件（两对相对点同样给出 −1，残差 1.6e-16）；Φ24 精确关系；均匀配置和向量为零"
+    claim_en: "Three independent checks: equal spacing is not necessary (two opposite pairs also give -1, residual 1.6e-16); exact Phi24 relation; uniform config sums to zero."
+    verify: cases/case8_feedback_checks.py
+    golden:
+      two_opposite_pairs_abs_Z: 1.5700924586837752e-16
+      all_sums_equal_minus_one: true
+      configs: 735471
+      uniform_is_zero: true
+    limit: "受控数值域；不主张对任意相位分布成立。"
+    deps: [numpy]
+
+  - id: vanishing_sum_counts
+    claim_zh: "零和计数闭式：Z24 取 8 个为 639；素数幂条件 41 例 0 不一致；Z27 取 9 个闭式 84"
+    claim_en: "Closed-form vanishing counts: 639 for choosing 8 of Z24; prime-power condition 41 cases, 0 mismatch; 84 for choosing 9 of Z27."
+    verify: cases/case9_vanishing_counts.py
+    golden:
+      z24_choose_8: 639
+      prime_power_tested: 41
+      prime_power_mismatch: 0
+      z27_choose_9_closed_form: 84
+    limit: "验证范围 m ≤ 32；条件是根和为零，不是指数和模 m。"
+    deps: []
+
+  - id: vanishing_predicate_o_n
+    claim_zh: "O(n) 零和判定：n=4/8/9/16 穷举 0 不一致；n=25/27/32 各抽样 20,000 组 0 不一致"
+    claim_en: "O(n) vanishing predicate: exhaustive n=4/8/9/16 with 0 mismatch; 20,000 samples each for n=25/27/32 with 0 mismatch."
+    verify: cases/case10_vanishing_predicate.py
+    golden:
+      exhaustive_subsets: {4: 16, 8: 256, 9: 512, 16: 65536}
+      sampled_per_n: {25: 20000, 27: 20000, 32: 20000}
+      mismatch: 0
+    limit: "抽样非穷举；仅素数幂 m 有闭式判定。"
+    deps: []
+
+non_claims:
+  - "不是更快的求解器"
+  - "不是通用数值/表格推理引擎"
+  - "不代表运行中的 A9 主线调用过这些方法"
+  - "不主张 AGI、意识、自主性"
+
+  - id: cosine_rank2_kernel_sum
+    claim_zh: "cos(θ_i−θ_j) 为秩 2 核：逐对余弦和可由两个标量和在 O(n) 内精确得到；8 个等间距相位时排除自身的和恒等于 −1（精确）"
+    claim_en: "The cosine kernel is rank 2: pairwise cosine sums reduce to two scalar accumulators in O(n); for 8 equally spaced phases the self-excluded sum is exactly -1."
+    verify: cases/case6_cosine_rank2.py
+    golden:
+      sum_of_8_roots_real_is_zero: true
+      pairwise_equals_minus_one: true
+      float_max_abs_err_lt: 1.0e-12
+    limit: "常数 -1 仅对等间距相位成立；任意角度只保证秩 2 恒等式。真实 ARC 极角上实测比向量化直接法快 844 倍（n=2609），但这是 n 较大时的渐近优势。"
+    deps: []
+
+  - id: quantized_phase_range
+    claim_zh: "8 个节点放在 24 个等分槽位时，穷举 735,471 种配置：等间距配置的 Σcos+1 = 0，其余配置偏离中位 1.97、最大 6.58；仅 0.087% 落在 0.01 内"
+    claim_en: "Exhaustive over 735,471 placements of 8 nodes on 24 slots: the equally spaced placement gives exactly 0 deviation, while the median deviation is 1.97 and the max 6.58; only 0.087% are within 0.01."
+    verify: cases/case7_quantized_phase.py
+    golden:
+      configs: 735471
+      uniform_config_deviation_lt: 1.0e-12
+      max_deviation: 6.578116
+      median_deviation: 1.965926
+      share_below_0.01: 0.000869
+    limit: "仅针对 8 节点/24 槽位的具体设定；偏离分布随槽位数与节点数变化，未做一般化。"
+    deps: [numpy]
+
+  - id: min_rank_criterion
+    claim_zh: "若 S=ΦMΦᵀ 且 Φ 有 r 列，则 rank(S)≤r；可达性由谱分解 S=UΛUᵀ 取前 r=rank(S) 列给出。最小 r = rank(S)，用精确有理消元可判定"
+    claim_en: "If S = Phi^T M Phi with r columns, rank(S) <= r, and r = rank(S) is achievable; hence the minimal r equals the exact rational rank."
+    verify: cases/case7_quantized_phase.py
+    golden: {exact_rank_example: 2, rank_one_example: 1}
+    limit: "结论是线性代数事实；对含浮点误差的核矩阵需先做精确化或容差处理。"
+    deps: []
+
+  - id: feedback_checks
+    claim_zh: "三条复核：①相位合量为零 Z=0 是 Σcos=−1 的充要条件（等间距只是充分）；②Φ₂₄ 精确整数判定下，735,471 种配置中恰好 639 种 Z=0；③最小秩 r=rank(S) 由谱分解可达，单位基只能给 r=n"
+    claim_en: "Three checks: (1) Z=0 is necessary and sufficient for the -1 identity, equal spacing is only sufficient; (2) exact cyclotomic test over Z[zeta_24] finds exactly 639 of 735,471 configs with Z=0; (3) minimal rank equals rank(S), reachable via spectral decomposition, while the identity basis only yields r=n."
+    verify: cases/case8_feedback_checks.py
+    golden:
+      two_opposite_pairs_all_minus_one: true
+      exact_zero_configs: 639
+      exact_zero_share: 0.0008688309940160795
+      spectral_reconstruction_matches: true
+      r_equals_rank: true
+    limit: "Z=0 的充要性对「每个 i 都成立」陈述；单个 i 只需 Re(e^{-iθ_i}Z)=0。639 是 8 节点/24 槽位的穷举值。"
+    deps: [numpy]
+
+  - id: vanishing_sum_counts
+    claim_zh: "零和单位根配置的闭式：m=p^a 时数量为 C(m/p, n/p)（要求 p|n），否则为 0；24 槽位分解为四个六次根区域，生成函数 (1+3t²+2t³+3t⁴+t⁶)^4 在 n=0..24 全部与穷举一致（0..18 穷举，19..24 由补集对称 c_n=c_{24-n}；n=8 为 639）；27 槽位取 9 个为 84"
+    claim_en: "Closed form for vanishing sums of roots of unity: for m=p^a the count is C(m/p, n/p) when p|n and 0 otherwise; the four-region generating function matches exhaustive counts for all n=0..24 (exhaustive 0..18, complement symmetry 19..24; 639 at n=8); Z27 choose 9 is 84."
+    verify: cases/case9_vanishing_counts.py
+    golden:
+      Z24_choose_8: 639
+      prime_power_tests: 41
+      prime_power_mismatches: 0
+      Z6_poly: [1, 0, 3, 2, 3, 0, 1]
+      P4_t8: 639
+      Z27_choose_9: 84
+    limit: "判定条件是「单位根之和为零」，不是「槽位下标和 ≡ 0 mod m」；后者会得到完全不同的数（如 Z24 取 8 为 30,666）。m=27 的 84 依赖 Lam–Leung 定理（p^a 的零和必为 p-循环之并）来排除其它构型，本文件只逐一验证了 84 个并集。"
+    deps: [numpy]
+
+  - id: vanishing_predicate
+    claim_zh: "素数幂 m=p^a 下，零和判定可做到 O(n)：把元素归到循环编号 x mod (m/p)，所有编号计数为 p 或 0 即为零和。小 m 全子集穷举 0 失配；m=25/27/32 各抽样 2 万次 0 失配"
+    claim_en: "For m=p^a, the vanishing test is O(n): group elements by cycle id x mod (m/p); the sum vanishes iff every count is 0 or p. Exhaustive over all subsets for small m and 20k samples for m=25/27/32 show zero mismatches against the exact cyclotomic test."
+    verify: cases/case10_vanishing_predicate.py
+    golden:
+      exhaustive_mismatch: 0
+      sampled_mismatch: 0
+      sampled_hits_positive: true
+    limit: "仅适用于素数幂 m。混合数（如 24=2^3·3）需要 2-循环与 3-循环的组合判定，本案例未覆盖。"
+    deps: [numpy]

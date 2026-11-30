@@ -1,0 +1,43 @@
+A9 — Dynamical System on Recursive Topologies
+Copyright 2026 屈登飞
+
+Third-party notices
+
+This distribution includes or depends on the following components. All are
+permissively licensed and are compatible with the Apache License 2.0.
+
+1. NumPy
+   License: BSD-3-Clause (with additional bundled components under 0BSD, MIT, Zlib, CC0-1.0)
+   Copyright: NumPy Developers
+   https://numpy.org/
+
+2. MuJoCo
+   License: Apache-2.0
+   Copyright: Google DeepMind
+   https://mujoco.org/
+
+3. SciPy
+   License: BSD-3-Clause
+   Copyright: SciPy Developers
+   https://scipy.org/
+
+4. SymPy
+   License: BSD-3-Clause
+   Copyright: SymPy Development Team
+   https://sympy.org/
+
+5. Z3 (vendored Python bindings, version 5.4.1)
+   License: MIT
+   Copyright: Microsoft Corporation
+   https://github.com/Z3Prover/z3
+
+6. Unitree G1 model assets (if the release archive includes them)
+   License: BSD-3-Clause style (redistribution permitted with copyright notice retained)
+   Copyright: HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")
+   The full notice is retained in the model directory as LICENSE.
+
+Notes
+- Full license texts for items 1-6 are bundled under THIRD_PARTY_LICENSES/ in this
+  distribution.
+- No component is copyleft; no source-disclosure obligation arises from this
+  distribution.

@@ -1,0 +1,97 @@
+{
+  "$comment": "Machine-readable capability list. Contains ONLY entries backed by a ledger record (see internal evidence_ledger). No placeholders, no reserved slots, no future capabilities. Every entry must carry a runnable verify command and an explicit boundary.",
+  "product": {
+    "name_zh": "少昊（A9）递归拓扑动力学系统",
+    "name_en": "A9 — Dynamical System on Recursive Topologies",
+    "kind": "dynamical_system",
+    "version": "1.0",
+    "release_date": "2026-12-01T00:00:00+08:00",
+    "not_a": [
+      "large_language_model",
+      "parameter_scaling_project",
+      "agi"
+    ]
+  },
+  "spec": {
+    "id": "A9_AI_SPEC_v1.0.1",
+    "sha256": "DAE9E6B3E207BBD55341EBF993ED67AEE82EEC26E8364E7DAB876CE84DBED074",
+    "url": "https://quziheng9527-bot.github.io/SHAOHAO/ai_spec/A9_AI_SPEC_v1.0.md"
+  },
+  "capabilities": [
+    {
+      "id": "EV-20261124-01",
+      "name_zh": "V1 结构标尺数学性质",
+      "name_en": "Mathematical properties of the V1 structural ruler",
+      "status": "verified",
+      "evidence_level": "L3",
+      "summary": "9-node topology; non-symmetric row-normalised W; aggregation M = 0.7I + 0.3W; closed-form outer-mode eigenvalues; weighted invariant Q; spatial-difference contraction bound.",
+      "verified_numbers": {
+        "max_abs_W_minus_WT": 0.125,
+        "Q_invariant_max_error": 2.22e-16,
+        "E_contraction_bound": 0.600625,
+        "fourier_eigen_error_lt": 6.3e-16
+      },
+      "verify": {
+        "command": "py -3.12 python repro/cases/verify.py",
+        "expect": "recomputed spectra and invariants match the values in the appendix",
+        "note": "Command fixed in runs=146/147 closeout: points to in-package equivalent tool."
+      },
+      "boundary": "Holds for pure linear aggregation only. Spectral-radius result holds near the fixed point only (zero state diverges at 1.05). Half-lives are not body-response half-lives. Spatial Fourier phase is not A9's internal phase variable."
+    },
+    {
+      "id": "EV-20261126-01",
+      "name_zh": "发布件完整性自检",
+      "name_en": "Release-package integrity self-test",
+      "status": "verified",
+      "evidence_level": "L3",
+      "summary": "18 checks covering asset presence, protected checkpoint hash, dependency imports, vendored z3, controlled-executor three-state behaviour, object layer structure, and mainline step invariant.",
+      "verified_numbers": {
+        "checks": 18,
+        "passed": 18,
+        "failed": 0,
+        "ok": true
+      },
+      "verify": {
+        "command": "python a9_release_selftest.py --root <dir>",
+        "expect": "passed=18, failed=0",
+        "note": "Run only after copying whitelist assets into a clean directory."
+      },
+      "boundary": "This is release-package integrity, NOT a capability evaluation. Do not cite it as evidence of ability."
+    },
+    {
+      "id": "EV-20261126-02",
+      "name_zh": "只读接口与文件型写入通道",
+      "name_en": "Read-only endpoints and file-based write channel",
+      "status": "verified",
+      "evidence_level": "spec",
+      "summary": "Six GET-only endpoints; single write path via file inbox; four typed computation-object classes with units, applicability and verification fields.",
+      "verified_numbers": {
+        "endpoints": 6,
+        "http_write_endpoints": 0
+      },
+      "verify": {
+        "command": "python a9_viz_data.py --port 8791 --host 127.0.0.1",
+        "expect": "GET /health /status /computation_objects /structured/latest /events/tail /archive/manifest all return 200; /health reports read_only=true"
+      },
+      "boundary": "Describes the interface and whitelist only. External Z3 verdicts are an external channel; they may feed the perturbation term P, but object selection is not decided by A9 (selection=\"model_consumer_selects; no selection prescribed\"). sat means the controlled numeric relation holds, not that the conclusion is true."
+    },
+    {
+      "id": "EV-20261128-01",
+      "name_zh": "中文指代与省略承接",
+      "name_en": "Chinese reference and ellipsis resolution",
+      "status": "verified",
+      "evidence_level": "L3",
+      "summary": "Resolves pronouns and omitted subjects to the unique antecedent of the previous turn; explicitly refuses when multiple or no candidates exist. Numbers used for comparison always come from the current observation.",
+      "verified_numbers": {
+        "decision_rules": 3,
+        "contract_fields": 6
+      },
+      "verify": {
+        "command": "<reasoning-venv>/Scripts/python.exe -B -X utf8 _unified/chat/a9_reasoning_bridge.py  (stdin JSON-RPC: {\"op\":\"classify\",\"text\":\"它比小球重吗？\",\"events\":\"<ledger.jsonl>\"})",
+        "expect": "coref.applied=true / reason=unique_antecedent when one antecedent; reason=ambiguous_antecedent when several; reason=no_antecedent when none. Verified end-to-end in runs=148 against the in-package resolver.",
+        "note": "Restored in runs=148 to the real reference resolver resolve_coref()/coref_candidates() in a9_reasoning_bridge.py; NOT md_mapper.py (intent classification is not reference resolution). The .venv_lang reasoning environment is created by install_a9.ps1."
+      },
+      "boundary": "Controlled Chinese question answering only. Resolves 它/其 to the unique antecedent in the last verified IR (ball/box/cylinder); refuses on ambiguous or absent antecedent. Numbers used for comparison come from the current observation. Refusal is intended, not a failure. This is not an intent classifier."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "A9 Verification Package: exact spatial reasoning, integer constraints, geometry, and verifiable computation"
+version: 1.0.1
+date-released: 2026-11-30
+type: software
+authors:
+  - family-names: "屈"
+    given-names: "登飞"
+    name: "屈登飞 (Dengfei Qu)"
+license: Apache-2.0
+repository-code: "https://github.com/quziheng9527-bot/a9"
+keywords:
+  - exact arithmetic
+  - distance geometry
+  - graph spectra
+  - reproducibility
+  - verification
+  - model context protocol
+abstract: >-
+  Ten self-checking mathematical cases (exact integer distance moments, graph spectrum and
+  contraction bound, four-state verdict taxonomy, finite-time consensus, vanishing sums of roots
+  of unity), a machine-readable operation spec, and the source of a read-only MCP server exposing
+  four tools. Verified 10/10 cases and 18/18 release self-test. Spectral results hold for linear
+  aggregation near the fixed point; solving is performed by Z3; no AGI/consciousness/autonomy claims.
