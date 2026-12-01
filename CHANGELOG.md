@@ -7,6 +7,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Nothing yet.
 
+## [1.1.1] — 2026-12-01
+
+### Added
+
+- `A9_PUBLIC_PLATFORM_20261201.zip`: packaged existing public subsystems (repro, minimal core,
+  node source, hetero benchmark, MCP wheel, Studio source) with an explicit status matrix.
+- MCP wheel `a9_mcp_readonly-1.0.0-py3-none-any.whl` as a release asset.
+- Large-file resume/hash instructions and corrected spec hash.
+
+### Fixed
+
+- `repro/verify.py` → `repro/cases/verify.py`; stale R150/v1.0.0 links; checkpoint-size context;
+  research/portal checksum manifest; platform status text.
+- Missing/restricted subsystems are explicitly marked instead of being presented as runnable.
+
+
 ## [1.1.0] — 2026-12-01
 
 ### Added
