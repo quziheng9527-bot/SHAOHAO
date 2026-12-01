@@ -4,9 +4,9 @@
 
 Exact spatial reasoning, integer constraints, geometry, and verifiable computation.
 
-**R151 v1.1.1 — public research release.**  
+**R151 v1.1.2 — public research release.**  
 Portal: https://quziheng9527-bot.github.io/SHAOHAO/  
-Release: https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.1
+Release: https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2
 
 This repository ships the verification package, the ten self-checking cases, the read-only
 endpoint source, and links to the independently runnable R151 Windows x64 node. The resident
@@ -26,7 +26,7 @@ external model, or API key is required to verify it.
 | Ten research assets | https://quziheng9527-bot.github.io/SHAOHAO/library.html |
 | Bilingual whitepapers | https://quziheng9527-bot.github.io/SHAOHAO/whitepapers/cn.html · `/whitepapers/en.html` |
 | Download + SHA256 | https://quziheng9527-bot.github.io/SHAOHAO/verify.html |
-| R151 portable node | https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.1/SHAOHAO-Lite-Win64-portable-R151-20261201.zip |
+| R151 portable node | https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/SHAOHAO-Lite-Win64-portable-R151-20261201.zip |
 | AI agents | `llms.txt` → `capabilities.json` → `AGENTS.md` → `ai_spec/A9_AI_SPEC_v1.0.md` → `docs/EXTERNAL_AI_ONBOARDING.md` |
 
 ## What is verifiable right now
@@ -77,7 +77,7 @@ AGENTS.md     instructions for coding agents
 
 ## Status
 
-- Tagged public release: **v1.1.1** (2026-12-01).
+- Tagged public release: **v1.1.2** (2026-12-01).
 - R151 core SHA256: `d7bea02090e9c6b3f284797f618da58d40f9d83c00a16bd2032254b620a01772`.
 - Clean-run results: 10/10 repro cases; R151 run/calc/save/restore passed.
 - Known limits: ARC score 0/7; 27-cell spatial scale has no external advantage; long-run numbers

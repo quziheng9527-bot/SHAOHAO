@@ -7,6 +7,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Nothing yet.
 
+## [1.1.2] — 2026-12-01
+
+### Added
+
+- Final bilingual whitepaper (opening declaration: “与其预测下一个 Token，不如把答案算出来” /
+  “Why predict the next token when you can compute the answer?”).
+- Four-class platform status: public-runnable, partial-interface, historical-research,
+  not-public/limited.
+
+### Changed
+
+- Replaced public CN/EN whitepaper HTML and generated PDFs from the final handoff.
+  No body/diagram/declaration edits.
+- README, capabilities and release links synchronized to v1.1.2.
+
 ## [1.1.1] — 2026-12-01
 
 ### Added

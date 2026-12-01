@@ -4,7 +4,7 @@
     "name_zh": "少昊（A9）递归拓扑动力学系统",
     "name_en": "A9 — Dynamical System on Recursive Topologies",
     "kind": "dynamical_system",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "release_date": "2026-12-01T00:00:00+08:00",
     "not_a": [
       "large_language_model",
@@ -144,8 +144,8 @@
   ],
   "links": {
     "portal": "https://quziheng9527-bot.github.io/SHAOHAO/",
-    "release": "https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.1",
+    "release": "https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2",
     "verification": "https://quziheng9527-bot.github.io/SHAOHAO/verify.html",
-    "platform_bundle": "https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.1/A9_PUBLIC_PLATFORM_20261201.zip"
+    "platform_bundle": "https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/A9_PUBLIC_PLATFORM_20261201.zip"
   }
 }
