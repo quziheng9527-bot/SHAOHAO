@@ -4,7 +4,7 @@
     "name_zh": "少昊（A9）递归拓扑动力学系统",
     "name_en": "A9 — Dynamical System on Recursive Topologies",
     "kind": "dynamical_system",
-    "version": "1.0",
+    "version": "1.1",
     "release_date": "2026-12-01T00:00:00+08:00",
     "not_a": [
       "large_language_model",
@@ -32,7 +32,7 @@
         "fourier_eigen_error_lt": 6.3e-16
       },
       "verify": {
-        "command": "py -3.12 python repro/cases/verify.py",
+        "command": "python repro/cases/verify.py",
         "expect": "recomputed spectra and invariants match the values in the appendix",
         "note": "Command fixed in runs=146/147 closeout: points to in-package equivalent tool."
       },
@@ -92,6 +92,59 @@
         "note": "Restored in runs=148 to the real reference resolver resolve_coref()/coref_candidates() in a9_reasoning_bridge.py; NOT md_mapper.py (intent classification is not reference resolution). The .venv_lang reasoning environment is created by install_a9.ps1."
       },
       "boundary": "Controlled Chinese question answering only. Resolves 它/其 to the unique antecedent in the last verified IR (ball/box/cylinder); refuses on ambiguous or absent antecedent. Numbers used for comparison come from the current observation. Refusal is intended, not a failure. This is not an intent classifier."
+    },
+    {
+      "id": "RES-20261201-01",
+      "name_zh": "观象：真实观察进入原生动力学（研究层）",
+      "name_en": "Guanxiang: real observation entering native dynamics (research layer)",
+      "status": "research",
+      "evidence_level": "independent-instance",
+      "summary": "Real LLM hidden states, real image spatial distribution / video frame differences and G1 body perception are projected into 9D perturbations; counterfactual branches (same checkpoint, same seeds, only P differs) diverge in state with different SHA256.",
+      "verified_numbers": {
+        "llm_hidden_diverged_steps": "13/13",
+        "video_frame_diff_diverged_steps": "7/7",
+        "image_space_diverged_steps": "8/8",
+        "video_final_center_max_abs": 0.1214,
+        "image_final_center_max_abs": 0.0704,
+        "independent_tasks_accepted": "8/8"
+      },
+      "verify": {
+        "command": "see topics/11_guanxiang.html and bundled counterfactual JSON evidence",
+        "expect": "two seeded branches from the same checkpoint differ only in P; final state SHA256 not equal",
+        "note": "Research evidence, not a product capability or a release self-test. Evidence is in the independent staging reports, not distributed in the R151 core package."
+      },
+      "boundary": "Independent instance only; mother path located but NOT executed. No structural autonomous behaviour change observed (last_action keep, depth 3). Not understanding, consciousness, or general vision recognition. No large vision model, no training, no dynamics/V1 change."
+    },
+    {
+      "id": "RES-20261201-02",
+      "name_zh": "开放平台：可实际运行的子系统与完整系统入口",
+      "name_en": "Open Platform: runnable subsystems and whole-system entry",
+      "status": "research",
+      "evidence_level": "documentation-of-executed-runs",
+      "summary": "Ten subsystems each with standalone entry, asset, dependencies, minimal example, real measured data, API, verified capability and limits; plus whole-system entry, independent node deployment, state save/restore, authorized connection and A9/B9 boundary.",
+      "run_verified": {
+        "math_repro": "10/10 pass, exit 0 (numpy 2.5.4 + z3 5.4.1, Python 3.12)",
+        "minimal_dynamics": "2000 steps, 206.7 steps/s, RSS 39.8 MB, checkpoint 36349 B, restore assertion OK",
+        "independent_node": "HTTP /health /state read: step 476000, depth 3, nodes 81, loopback_only, candidate unauthorized",
+        "hetero_compute": "rows=200, 40000 matrix entries, CPU/GPU max_abs_diff 0.0, allclose true (RTX 3070)",
+        "mcp": "whl install + import OK, protocol 2024-11-05, tools/list 4 tools; live calls NOT verified (endpoint absent)",
+        "studio": "py_compile OK; this session launch blocked (gradio import); historical HTTP 200 retained",
+        "netstatus": "real run, mother_step 18099790, candidate 483346, cloud_http false",
+        "coref_demo": "3 rules all correct",
+        "visual_geometry": "real 64x64 PNG, 4 objects, 54 integer facts, deterministic",
+        "guanxiang": "counterfactual divergence LLM 13/13, video 7/7, image 8/8; mother NOT executed"
+      },
+      "verify": {
+        "command": "see platform.html and docs/PLATFORM.md for each subsystem's minimal command",
+        "expect": "exit codes and numbers as listed in run_verified; each subsystem declares its own limits",
+        "note": "This entry documents execution of existing capabilities, not a new kernel capability. Not a release self-test."
+      },
+      "boundary": "Mother system / V1 identity / checkpoints / private endpoints / B9 commercial assets are NOT open. MCP live tool calls and Studio launch are explicitly NOT verified this session. Guanxiang source is not distributed. No public write endpoint, no API key, no email. Publication by DeepSeek."
     }
-  ]
+  ],
+  "links": {
+    "portal": "https://quziheng9527-bot.github.io/SHAOHAO/",
+    "release": "https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.0",
+    "verification": "https://quziheng9527-bot.github.io/SHAOHAO/verify.html"
+  }
 }

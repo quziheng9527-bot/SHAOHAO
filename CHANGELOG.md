@@ -7,6 +7,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Nothing yet.
 
+## [1.1.0] — 2026-12-01
+
+### Added
+
+- R151 Windows x64 portable standalone node (Release asset; core SHA256
+  `d7bea02090e9c6b3f284797f618da58d40f9d83c00a16bd2032254b620a01772`).
+- Public research portal and ten research assets (with Guanxiang supplement).
+- Final bilingual whitepaper HTML/PDF, including the Guanxiang section.
+- Public research package with corrected reproduction instructions and evidence boundaries.
+- `THIRD_PARTY_LICENSES_R151.txt`: CPython PSF / NumPy / Z3 complete license texts.
+- GitHub Pages deployment from the Work-reviewed `public_whitelist`.
+
+### Changed
+
+- `README.md`: R151 public-release status, portal/release/download/AI entry points, and the
+  corrected `repro/cases/verify.py` command.
+- `capabilities.json`: product version `1.1` and public links.
+- Reproduction docs now distinguish executable checks (10/10 cases, R151 run/calc/save/restore)
+  from evidence-only assets (G1/ARC raw data, mother state, remote Gateway runtime).
+
+### Verification
+
+- `python repro/cases/verify.py` → `{"passed": 10, "total": 10}` in a clean directory.
+- R151 clean run: `:run 2000` 81→9 nodes, depth 3→2; `:calc` sat/x=7/y=4; save 36,392 B;
+  restore step 2000 / 9 nodes / depth 2.
+
 ## [1.0.1] — 2026-11-30
 
 ### Added
