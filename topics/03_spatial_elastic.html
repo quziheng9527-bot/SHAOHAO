@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 Spatial Encoding and Elastic Expansion — A9</title><meta name="description" content="A9/SHAOHAO public research portal: verifiable dynamical system, ten research assets, two whitepapers.">
+<link rel="stylesheet" href="../css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span><a href="../index.html">Home</a><a href="../user-entry.html">For you</a><a href="../platform.html">Open Platform</a><a href="../system.html">Run System</a><a href="../library.html" style="color:var(--fg)">Research Library</a><a href="../whitepapers/cn.html">Whitepaper 中文</a><a href="../whitepapers/en.html">Whitepaper EN</a><a href="../workbench.html">Workbench</a><a href="../definitions.html">Numbers & Scope</a><a href="../verify.html">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header><main><div class="wrap"><section style="border-top:0"><p><a href="../library.html">← Research Library</a></p>
+<h1>空间定位编码与弹性扩缩</h1><p class="sub">Spatial Encoding and Elastic Expansion</p><div class="md"><h1>03 空间定位编码与弹性扩缩</h1>
+<h1>Spatial Encoding and Elastic Expansion</h1>
+<h2>中文</h2>
+<h3>实际发现</h3>
+<p>正式工程的空间模块是 3×3×3=27 格 <code>BodySpatialGrid</code>，含 cell_index/cell_id/update/update_from_state。27 格基准：区域求和直接 2,800 ns vs 前缀 700 ns（4×）；单格更新重建 9,800 ns vs 直接 500 ns（20×）；坐标≤1 时矩与 float64 一致。该尺度下没有相对成熟库的优势。</p>
+<h3>原始代码 / 日志 / 数据</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>实测数字与条件</h3>
+<p>27 格；P50 数字如上；精确整数上限 2^53≈9.007e15，本尺度量级 11；弹性 depth 3→4 时 729 节点，再回落 81。</p>
+<h3>独立复现</h3>
+<p><code>python research/spatial/bench27.py</code>；只读运行，不写母体。</p>
+<h3>可公开图表 / 演示</h3>
+<ul>
+<li>（无新增图；见证据路径）</li>
+</ul>
+<h3>已验证 / 未验证</h3>
+<ul>
+<li>已验证：27 格代码与基准、前缀和/单格更新成本、弹性扩缩节点数。</li>
+<li>未验证：n≫27、坐标&gt;2^53、高查询/更新比等条件下的优势；真实 G1 闭环空间收益。</li>
+</ul>
+<h2>English</h2>
+<h3>What was found</h3>
+<p>The production spatial module is a 3×3×3=27-cell <code>BodySpatialGrid</code> with cell_index/cell_id/update/update_from_state. At 27 cells: region sum 2,800 ns direct vs 700 ns prefix (4×); single-cell update 9,800 ns rebuild vs 500 ns direct (20×); moments equal float64 at coords ≤1. No advantage over mature libraries at this scale.</p>
+<h3>Code / logs / data</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>Measurements and conditions</h3>
+<p>27 格；P50 数字如上；精确整数上限 2^53≈9.007e15，本尺度量级 11；弹性 depth 3→4 时 729 节点，再回落 81。</p>
+<h3>Reproduction</h3>
+<p><code>python research/spatial/bench27.py</code>；只读运行，不写母体。</p>
+<h3>Public figures / demos</h3>
+<ul>
+<li>（无新增图；见证据路径）</li>
+</ul>
+<h3>Verified / unverified</h3>
+<ul>
+<li>Verified: 27 格代码与基准、前缀和/单格更新成本、弹性扩缩节点数。</li>
+<li>Unverified: n≫27、坐标&gt;2^53、高查询/更新比等条件下的优势；真实 G1 闭环空间收益。</li>
+</ul></div>
+<div class="note" style="margin-top:26px">Public-page note: internal absolute paths were replaced. The authoritative status and numbers are the ones in this page and the downloadable research ZIP; unverified items are not claims.</div>
+</section></div></main>
+<footer><div class="wrap">A9 / SHAOHAO · 屈登飞 · Research portal candidate. No private keys, no resident state, no raw G1 data.
+<br>Official repository: <a href="https://github.com/quziheng9527-bot/SHAOHAO">https://github.com/quziheng9527-bot/SHAOHAO</a> · Release: <a href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2">v1.1.2</a></div></footer></body></html>

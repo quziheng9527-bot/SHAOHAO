@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<rect width="760" height="300" fill="#0b1220"/>
+<text x="24" y="32" fill="#dbe7f3" font-family="Segoe UI,Arial" font-size="17">Same task: 10k×9D pairwise distances (100M entries)</text>
+<text x="24" y="96" fill="#dbe7f3" font-family="Segoe UI,Arial" font-size="13">CPU numpy (16 threads)</text>
+<rect x="250" y="80" width="400" height="26" rx="4" fill="#54c6ff"/>
+<text x="660" y="98" fill="#54c6ff" font-family="Segoe UI,Arial" font-size="13">1.974 s · RSS 418 MB</text>
+<text x="24" y="158" fill="#dbe7f3" font-family="Segoe UI,Arial" font-size="13">GPU RTX 3070 / torch</text>
+<rect x="250" y="142" width="63" height="26" rx="4" fill="#55d68b"/>
+<text x="323" y="160" fill="#55d68b" font-family="Segoe UI,Arial" font-size="13">0.0496 s · VRAM 2300 MB</text>
+<text x="24" y="230" fill="#8fa6bf" font-family="Segoe UI,Arial" font-size="12">median of 3 runs; max abs diff 4.45e-05; allclose 1e-4 = True</text>
+<text x="24" y="252" fill="#8fa6bf" font-family="Segoe UI,Arial" font-size="12">Remote numeric (separate task): 21.06 s end-to-end; gateway internal 20.6 ms</text>
+<text x="24" y="274" fill="#8fa6bf" font-family="Segoe UI,Arial" font-size="12">Bar length is sqrt-scaled for readability, not linear.</text>
+</svg>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Workbench · A9 / SHAOHAO</title>
+<meta name="description" content="A9 customer workbench: standalone offline, manual capability update, remote compute (operator only), network collaboration (HOLD).">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span>
+<a href="index.html">Home</a><a href="user-entry.html">For you</a><a href="platform.html">Open Platform</a><a href="system.html">Run System</a><a href="library.html">Research Library</a><a href="workbench.html" style="color:var(--fg)">Workbench</a>
+<a href="whitepapers/cn.html">Whitepaper 中文</a><a href="whitepapers/en.html">Whitepaper EN</a><a href="workbench.html">Workbench</a><a href="definitions.html">Numbers &amp; Scope</a><a href="verify.html">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO">GitHub ↗</a></nav></div></header>
+<main><div class="wrap"><section style="border-top:0">
+<h2 class="sec">Customer Workbench</h2>
+<p class="sub">Choose a mode. Only modes marked available are offered for this release. Nothing is enabled automatically.</p>
+<div class="grid">
+<article class="card"><h3>1 · Standalone offline <span class="tag" style="color:#55d68b;border-color:#55d68b">AVAILABLE</span></h3>
+<p>Windows x64 portable R151. Unzip, double-click <code>启动少昊.bat</code>; no Python/PATH/network required.</p>
+<p><code>:run 2000</code> · <code>:calc x*x+y*y==65, x+y==11, x>y</code> · <code>:save</code>/<code>:saves</code>/<code>:restore</code></p>
+<p><span class="num">81→9 observed</span> · <span class="num">sat x=7,y=4</span> · state only in <code>a9_state/</code></p>
+<a class="btn primary" href="https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/SHAOHAO-Lite-Win64-portable-R151-20261201.zip">Download R151 portable</a>
+<pre style="margin-top:12px">SHA256 d7bea02090e9c6b3f284797f618da58d40f9d83c00a16bd2032254b620a01772</pre></article>
+
+<article class="card"><h3>2 · Capability update <span class="tag" style="color:#ffbf69;border-color:#ffbf69">MANUAL / PENDING</span></h3>
+<p>No auto-updater. Public release and signed capability feed are being finalized; use manual download and verify SHA256.</p>
+<p>Existing public R151 release remains available. R151 release asset/Pages deployment pending Work.</p>
+<a class="btn" href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2" rel="noopener">Open GitHub release</a>
+<p style="margin-top:10px">Not promised until public asset + hash are verified.</p></article>
+
+<article class="card"><h3>3 · Remote compute <span class="tag" style="color:#ffbf69;border-color:#ffbf69">HOLD</span></h3>
+<p>Operator-only loopback gateway (internal port hidden, SSH-only). No client API key, no public endpoint, no customer credentials are distributed.</p>
+<p>Not available in the customer workbench for this release.</p></article>
+
+<article class="card"><h3>4 · Network collaboration <span class="tag" style="color:#ffbf69;border-color:#ffbf69">HOLD</span></h3>
+<p>V1 / linkd / console remain internal verification. No external node join, no candidate attestation, no customer certificate issuance.</p>
+<p>Not available for external collaboration in this release.</p></article>
+</div>
+<div class="note" style="margin-top:22px">Data boundary: the portable package is offline and writes only its own <code>a9_state/</code>. It contains no mother data, keys, traces, remote compute or Indra-net client. The portal does not expose private assets.</div>
+</section></div></main>
+<footer><div class="wrap">A9 / SHAOHAO · Workbench release candidate · <a href="llms.txt">llms.txt</a> · <a href="capabilities.json">capabilities.json</a> · Official repo: <a href="https://github.com/quziheng9527-bot/SHAOHAO">quziheng9527-bot/SHAOHAO</a></div></footer></body></html>

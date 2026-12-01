@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who is this for? — A9 / SHAOHAO</title><meta name="description" content="Six entry paths into SHAOHAO for ordinary users, independent researchers, university scientists, robotics companies, chip companies and AI research teams. No architecture knowledge or programming required to start.">
+<link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span>
+<a href="index.html">Home</a><a href="user-entry.html" style="color:var(--fg)">For you</a><a href="platform.html">Open Platform</a><a href="system.html">Run System</a><a href="library.html">Research Library</a>
+<a href="whitepapers/cn.html">Whitepaper 中文</a><a href="whitepapers/en.html">Whitepaper EN</a><a href="workbench.html">Workbench</a>
+<a href="definitions.html">Numbers &amp; Scope</a><a href="verify.html">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header>
+<main><div class="wrap"><section style="border-top:0">
+<h1 class="sec">Six doors, one system</h1>
+<p class="sub">Find your door below. Each answers the same five questions, in your language:
+<strong>what can it do for me · what can I try right now · how do I use my own data and questions · how do I verify results myself · how do I join the research and conversation.</strong>
+You do not need to understand the A9 architecture or write code to begin.</p>
+<p class="quote" style="color:var(--gold)">Choose a role — 选择你的身份</p>
+<div class="btns">
+<a class="btn" href="#ordinary">普通用户 · Ordinary user</a>
+<a class="btn" href="#researcher">独立研究者 · Independent researcher</a>
+<a class="btn" href="#academic">大学科研人员 · University researcher</a>
+<a class="btn" href="#robotics">机器人企业 · Robotics company</a>
+<a class="btn" href="#chip">芯片企业 · Chip company</a>
+<a class="btn" href="#ai">AI 研究团队 · AI research team</a>
+</div>
+<div class="note" style="margin-top:18px">Every door opens onto the <em>same</em> verified core. Nothing here requires a GPU, an account, or a public API key. What is still a research direction or awaiting authorization is labelled as such at each door — nothing is promised that is not available.</div>
+</section>
+
+<section id="ordinary"><h2 class="sec">1 · 普通用户 / Ordinary user</h2>
+<p class="sub">You are curious and want to see "intelligence without a data center" with your own eyes.</p>
+<div class="grid">
+<div class="card"><h3>少昊能帮我解决什么？</h3><div class="en">What can it do for me?</div><p>让它做一件具体的小事：在普通电脑上跑一个固定结构的动力学系统，并用它验证一组整数关系（例如 <code>x*x+y*y==65, x+y==11</code> 得 x=7,y=4）。它不聊天、不画图、不上网——它把"可复算"这件事做扎实。</p></div>
+<div class="card"><h3>我能立即体验什么？</h3><div class="en">What can I try right now?</div><p>下载 Windows 便携包，解压双击 <code>启动少昊.bat</code>，输入 <code>:run 2000</code> 看 81→9 弹性收缩，输入 <code>:calc</code> 做一次整数求解。无需 Python、无需安装、无需联网。<a class="btn" href="workbench.html">Open Workbench →</a></p></div>
+<div class="card"><h3>如何用我自己的数据和问题？</h3><div class="en">My own data and questions?</div><p>把你的整数约束写成一行 <code>:calc</code> 命令即可；系统只接受受控数值关系并给出明确判定或拒绝。你的"数据"就是这些问题本身，不需要预先懂它的内部结构。<a class="btn" href="definitions.html">What the numbers mean →</a></p></div>
+<div class="card"><h3>如何独立验证结果？</h3><div class="en">Verify it myself?</div><p>每个下载包都附 SHA256；官网给出固定哈希，下载后本地一比即知是否被改动。公开仓库的 <code>verify.py</code> 十条自测可自行运行，结果以退出码为准。<a class="btn primary" href="verify.html">Verify page →</a></p></div>
+<div class="card"><h3>如何参与研究及交流？</h3><div class="en">Join and talk?</div><p>阅读中英白皮书与十项研究页，通过官方仓库 issue / discussion 提问；因陀罗网节点参与完全自愿、可随时退出，且不占用计算账号。<a class="btn" href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></p></div>
+</div></section>
+
+<section id="researcher"><h2 class="sec">2 · 独立研究者 / Independent researcher</h2>
+<p class="sub">You work alone, want a system you can fully take apart and reproduce without institutional access.</p>
+<div class="grid">
+<div class="card"><h3>少昊能帮我解决什么？</h3><div class="en">What can it do for me?</div><p>提供一个固定、可读、可复算的动力学参照系：9 节点递归拓扑、受控线性聚合的解析性质、以及十项带边界的研究资产。适合做"最小可复现"对照与负结果核验。</p></div>
+<div class="card"><h3>我能立即体验什么？</h3><div class="en">Try right now?</div><p>下载研究 ZIP（十主题，已脱敏）与 R151 公开包，用 <code>verify.py</code> 复算；或从研究库逐项读代码路径、数字与"未验证"边界。<a class="btn" href="library.html">Research Library →</a></p></div>
+<div class="card"><h3>如何用我自己的数据和问题？</h3><div class="en">My own data and questions?</div><p>用 <code>:calc</code> 提交自己的整数约束；用本地只读接口读取九维状态与计算对象。研究包提供可替换计算方法的位置，核心 <code>W/M</code> 与更新规则冻结，不被随意改动。</p></div>
+<div class="card"><h3>如何独立验证结果？</h3><div class="en">Verify myself?</div><p>两条独立证据链：包完整性自检（18/18）与数学复算（10/10）。两者性质不同，官网明确区分；不可用"自检通过"冒充能力证据。<a class="btn" href="verify.html">Verify →</a></p></div>
+<div class="card"><h3>如何参与研究及交流？</h3><div class="en">Join and talk?</div><p>以仓库 issue / discussion 提交复现差异与反例；负结果被保留而非隐藏。外部 AI 可按机器入口自行发现与调用。<a class="btn" href="llms.txt">llms.txt →</a></p></div>
+</div></section>
+
+<section id="academic"><h2 class="sec">3 · 大学科研人员 / University researcher</h2>
+<p class="sub">You need citable artifacts, stated conditions, and clear separation of verified results from open questions.</p>
+<div class="grid">
+<div class="card"><h3>少昊能帮我解决什么？</h3><div class="en">What can it do for me?</div><p>一份中英完整白皮书 + 十项研究主题，逐项标注 verified / unverified、数值条件与复现命令。可作为方法学参照、 negative-result 案例、或递归拓扑动力学的公开样本。</p></div>
+<div class="card"><h3>我能立即体验什么？</h3><div class="en">Try right now?</div><p>在线读中英白皮书与主题页；下载研究 ZIP 与白皮书 PDF（附 SHA256）离线研读。<a class="btn" href="whitepapers/en.html">Whitepaper EN →</a> <a class="btn" href="whitepapers/cn.html">中文白皮书 →</a></p></div>
+<div class="card"><h3>如何用我自己的数据和问题？</h3><div class="en">My own data and questions?</div><p>受控整数关系、G1 身体数据、ARC 网格空间事实均已形成可对照的契约；研究方在自有环境复算，不依赖我们的云端。"观象"研究给出真实隐藏态/视觉帧进入动力学的实验路径。<a class="btn" href="topics/11_guanxiang.html">观象研究 →</a></p></div>
+<div class="card"><h3>如何独立验证结果？</h3><div class="en">Verify myself?</div><p>固定哈希 + 十条复算 + 独立反事实（同 checkpoint、同种子、仅扰动不同，状态发散）。实验依据随研究页公开，可据以复核。<a class="btn" href="verify.html">Verify →</a></p></div>
+<div class="card"><h3>如何参与研究及交流？</h3><div class="en">Join and talk?</div><p>通过仓库 issue / discussion 讨论；联系方式见仓库 CONTACT。发布与节点协作仍在授权流程中，平台信息如实标注，不虚构 DOI 或邮箱。<a class="btn" href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></p></div>
+</div></section>
+
+<section id="robotics"><h2 class="sec">4 · 机器人企业 / Robotics company</h2>
+<p class="sub">You care about spatial perception, low-compute substrates and honest sim-to-real boundaries.</p>
+<div class="grid">
+<div class="card"><h3>少昊能帮我解决什么？</h3><div class="en">What can it do for me?</div><p>提供一个不依赖大型视觉模型的空间编码参照：27 格三进制占用 → 9 维扰动，已在 G1 身体节点、ARC 网格与真实图片/视频帧上形成可对照实验。价值在"空间事实如何进入动力学"，不是现成控制器。</p></div>
+<div class="card"><h3>我能立即体验什么？</h3><div class="en">Try right now?</div><p>阅读 G1 身体感知与"观象"两项研究页，查看 100k 轨迹 schema、CPU/GPU 同结果对照、以及真实帧差投影进入动力学的反事实验据。<a class="btn" href="topics/07_g1_body.html">G1 body →</a></p></div>
+<div class="card"><h3>如何用我自己的数据和问题？</h3><div class="en">My own data and questions?</div><p>你的传感器/网格数据可按同一"坐标→占用→9D"契约投影；观象页列出真实图片空间分布与视频连续帧差两条已验证路径。母体接入与独立实例验证明确分开标注。<a class="btn" href="topics/11_guanxiang.html">观象研究 →</a></p></div>
+<div class="card"><h3>如何独立验证结果？</h3><div class="en">Verify myself?</div><p>反事实协议公开：同 checkpoint、同逐步随机种子，仅改变输入扰动，观察状态发散与 SHA256 不同。可据以判断"变化是否真进入动力学"而非日志假象。</p></div>
+<div class="card"><h3>如何参与研究及交流？</h3><div class="en">Join and talk?</div><p>物理载体适配、sim-to-real 与闭环控制均为未随公开包交付的未来方向，欢迎以 issue 讨论；不把只读数据路径夸大为身体控制能力。</p></div>
+</div></section>
+
+<section id="chip"><h2 class="sec">5 · 芯片企业 / Chip company</h2>
+<p class="sub">You evaluate minimal compute footprints, memory behavior and portability across instruction sets.</p>
+<div class="grid">
+<div class="card"><h3>少昊能帮我解决什么？</h3><div class="en">What can it do for me?</div><p>一个极小依赖（核心仅 numpy）、可在 CPU 上跑的递归动力学样本，用于讨论轻量运行时与边缘场景；核心结构固定，适合做确定性基准对照。</p></div>
+<div class="card"><h3>我能立即体验什么？</h3><div class="en">Try right now?</div><p>Windows x64 便携包解压即跑；研究页给出最小核心体积、checkpoint 恢复与 ARM64 功能（QEMU）记录。<a class="btn" href="topics/04_minimal_core.html">Minimal core →</a></p></div>
+<div class="card"><h3>如何用我自己的数据和问题？</h3><div class="en">My own data and questions?</div><p>以 <code>--steps/--depth/--seed/--inputs</code> 设定运行条件，用自有序列驱动；参数只是运行设定，不等于自主算力选择——官网明确不做此类宣称。</p></div>
+<div class="card"><h3>如何独立验证结果？</h3><div class="en">Verify myself?</div><p>依赖与许可清单公开（numpy 等宽松许可），哈希与自测命令固定；原生 numpy 版本可在自有硬件复现资源占用，不引用未复现的性能数字。<a class="btn" href="verify.html">Verify →</a></p></div>
+<div class="card"><h3>如何参与研究及交流？</h3><div class="en">Join and talk?</div><p>异构计算页保留 CPU/GPU 同结果对照但未验证的优势边界；以 issue 提交硬件适配结果，避免把单次测量当基准。<a class="btn" href="topics/10_indra_hetero.html">Hetero compute →</a></p></div>
+</div></section>
+
+<section id="ai"><h2 class="sec">6 · AI 研究团队 / AI research team</h2>
+<p class="sub">You want a machine-discoverable, callable, and honestly-bounded external system.</p>
+<div class="grid">
+<div class="card"><h3>少昊能帮我解决什么？</h3><div class="en">What can it do for me?</div><p>一个可被发现、理解、判断与调用的外部受控计算对象：结构化能力清单、AI 操作规范、只读接口、以及明确的"能/不能"边界，便于作为工具或对照组接入。</p></div>
+<div class="card"><h3>我能立即体验什么？</h3><div class="en">Try right now?</div><p>按机器入口读取 <code>llms.txt</code> → <code>capabilities.json</code> → <code>AGENTS.md</code> → <code>A9_AI_SPEC</code>，再读外部 AI 接入指南；可在本地起只读端点握手四工具。<a class="btn" href="llms.txt">llms.txt →</a></p></div>
+<div class="card"><h3>如何用我自己的数据和问题？</h3><div class="en">My own data and questions?</div><p>以受控数值关系提交计算调用，得到 <code>sat/model</code> 与判定分类；计算对象带单位、适用范围与验证字段。选择哪个对象由调用方决定，不由 A9 代选。</p></div>
+<div class="card"><h3>如何独立验证结果？</h3><div class="en">Verify myself?</div><p>工具返回真实数据或显式 <code>isError:true</code>；空结果 ≠ 无能力。自检验证的是包完整性而非能力，外部求解器速度不算 A9 自身计算。<a class="btn" href="capabilities.json">capabilities.json →</a></p></div>
+<div class="card"><h3>如何参与研究及交流？</h3><div class="en">Join and talk?</div><p>通过仓库 issue / discussion 交流；机器可读清单随版本更新。无 AGI / 意识 / 自主宣称；公网计算与节点协作仍 HOLD。<a class="btn" href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></p></div>
+</div></section>
+
+<section><div class="note">
+<p class="quote" style="color:var(--cyan);font-size:20px">Does intelligence really need a billion dollars? · Does intelligence really need a GPU?</p>
+<p class="quote" style="color:var(--cyan);font-size:20px">This is not our logo. This is our architecture.</p>
+<p class="quote" style="color:var(--cyan);font-size:20px">Don't believe us. Test us.</p>
+<p class="quote" style="color:var(--cyan);font-size:20px">Intelligence belongs to everyone.</p>
+<p class="quote" style="color:var(--cyan);font-size:20px">No GPU required. GPU welcome.</p>
+</div></section>
+</div></main>
+<footer><div class="wrap">A9 / SHAOHAO · 屈登飞 · Research portal candidate. No private keys, no resident state, no raw G1 data.
+<br>Official repository: <a href="https://github.com/quziheng9527-bot/SHAOHAO">https://github.com/quziheng9527-bot/SHAOHAO</a> · Release: <a href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2">v1.1.2</a></div></footer></body></html>

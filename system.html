@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run the whole system — A9 / SHAOHAO</title><meta name="description" content="How to run the complete SHAOHAO system or a single subsystem: standalone node deployment, state checkpoint save and restore, authorized connection model, A9/B9 open boundary, and honest status of what is deployed.">
+<link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span>
+<a href="index.html">Home</a><a href="user-entry.html">For you</a><a href="library.html">Research Library</a>
+<a href="platform.html">Open Platform</a><a href="system.html" style="color:var(--fg)">Run System</a>
+<a href="whitepapers/cn.html">Whitepaper 中文</a><a href="whitepapers/en.html">Whitepaper EN</a>
+<a href="workbench.html">Workbench</a><a href="definitions.html">Numbers &amp; Scope</a><a href="verify.html">Verify</a>
+<a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header>
+<main><div class="wrap"><section style="border-top:0">
+<h1 class="sec">Run the whole system · 完整系统运行入口</h1>
+<p class="sub">You can use <strong>one subsystem</strong> (see <a href="platform.html">Open Platform</a>) or run the <strong>whole system</strong>. There is no mandatory install of unrelated dependencies: the core needs only numpy; GPU, identity, language model and visual modules are all optional and independent.</p>
+<p class="quote" style="color:var(--gold)">This is not our logo. This is our architecture.</p>
+<div class="note"><strong>Honest status first.</strong> The complete mother system is <strong>not public</strong>. What a newcomer can actually run is: (a) the R151 portable package (Windows, no Python needed) for the interactive core, (b) the reproducible subsystems on the Open Platform page, and (c) an independent node you deploy yourself. Cloud endpoints and V1 authorization are not included. Nothing below claims otherwise.</div>
+</section>
+
+<section id="whole"><h2 class="sec">1 · 完整系统入口 / Whole-system entry</h2>
+<div class="grid">
+<div class="card"><h3>最快路径：便携包</h3><div class="en">Fastest path</div><p>下载 R151 Windows 便携包（见 <a href="verify.html">verify</a> 取 SHA256），解压双击启动脚本，输入 <code>:run 2000</code> 观察弹性收缩、<code>:calc</code> 做整数求解。无需 Python、无需联网、无需 GPU。</p></div>
+<div class="card"><h3>源码路径：公开仓库</h3><div class="en">From source</div><p><code>git clone https://github.com/quziheng9527-bot/SHAOHAO</code> → 阅读 <code>README.md</code> → 在 <code>repro/cases/</code> 运行 <code>verify.py</code>。Python 3.12 + numpy + z3 即可复算十案例。</p></div>
+<div class="card"><h3>研究路径：公开研究包</h3><div class="en">Research path</div><p>下载研究 ZIP（十主题 + 观象，已脱敏），逐项读代码路径、数字、复现命令与"未验证"边界。<a href="library.html">Research Library →</a></p></div>
+<div class="card"><h3>AI 路径：机器入口</h3><div class="en">Machine path</div><p>外部 AI 按 <code>llms.txt → capabilities.json → AGENTS.md → A9_AI_SPEC.md → EXTERNAL_AI_ONBOARDING.md</code> 发现、理解、判断、调用。<a href="llms.txt">llms.txt →</a></p></div>
+</div></section>
+
+<section id="deploy"><h2 class="sec">2 · 独立节点部署 / Standalone node deployment</h2>
+<div class="grid">
+<div class="card"><h3>它是什么</h3><div class="en">What it is</div><p>一个自持的 ElasticA9 节点：独立随机初始状态、新生成的 DID、本地 HTTP 服务、环形 checkpoint。<strong>不是母系统，不复制任何现有私钥</strong>。R151 交接包含 manifest、SHA256 与 ARM64 轮子清单。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>Python 3.12 + numpy；标准库 <code>http.server</code>。CPU 单核可跑、约 40 MB 内存。ARM64 有轮子清单（功能经 QEMU 验证，原生性能未验证）。无 GPU 要求。</p></div>
+<div class="card"><h3>启动</h3><div class="en">Start</div><p><code>python minimal_node.py --port 18738</code><br>默认仅监听 <code>127.0.0.1</code>；不要暴露到公网。检查：<code>curl http://127.0.0.1:18738/health</code></p></div>
+<div class="card"><h3>本轮实测状态</h3><div class="en">Measured state</div><p>一个实跑节点返回 <code>step 476000 / depth 3 / nodes 81 / loopback_only true / candidate true / identity_attested false</code>。这是真实运行，不是模拟。</p></div>
+<div class="card"><h3>节点要做什么</h3><div class="en">What a node does</div><p>普通轨迹采样与有效任务经历分离：任务必须含 <code>input/action/result/feedback</code> 才算经历；<code>POST /task</code> 提交后由 <code>ElasticA9.step(P)</code> 推进。</p></div>
+<div class="card"><h3>安全边界</h3><div class="en">Safety</div><p>节点生成自己的 DID，<strong>私钥只在本地、不上传、不进公开包</strong>。默认 loopback；网络发现与授权连接是独立、可选、需授权的步骤。</p></div>
+</div></section>
+
+<section id="state"><h2 class="sec">3 · 状态保存与恢复 / State save &amp; restore</h2>
+<div class="grid">
+<div class="card"><h3>机制</h3><div class="en">Mechanism</div><p><code>elastic_checkpoint.capture()</code> 写出 checkpoint JSON，<code>restore()</code> 读回。环形覆盖，避免无限增长。最小核心 checkpoint 约 36 KB，保存约 0.02 s。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>python min_run.py --steps 20000 --checkpoint-every 5000 --out OUT</code><br>生成 <code>checkpoint_00005000.json</code> … <code>checkpoint_00020000.json</code>。</p></div>
+<div class="card"><h3>本轮实测</h3><div class="en">Measured</div><p>2000 步产出两处 checkpoint：step 1000（36,312 B，SHA256 6934e063…）与 step 2000（36,393 B，SHA256 3ec56c6a…）；<strong>每处 restore 后 count_a9 与当前对象一致的断言通过</strong>。</p></div>
+<div class="card"><h3>母系统恢复记录</h3><div class="en">Mother recovery</div><p><span class="tag">research</span> 历史记录：母系统曾静默停止后从 checkpoint 17,196,000 恢复。表述为"长时间运行 + 一次已记录停机恢复"，不是无中断。母系统 checkpoint 不公开。</p></div>
+</div></section>
+
+<section id="auth"><h2 class="sec">4 · 授权连接 / Authorized connection</h2>
+<div class="grid">
+<div class="card"><h3>三层权限模型</h3><div class="en">Three layers</div><p><strong>只读展示/可调用</strong>（公开、无写、无私有端点）≠ <strong>独立动力学节点</strong>（本地自持、需单独授权）≠ <strong>母/V1 授权实例</strong>（不公开、由授权方管理）。三者不得互指或合并登记。</p></div>
+<div class="card"><h3>如何连接</h3><div class="en">How to connect</div><p>外部程序通过本地 <code>POST /task</code> 与只读 <code>GET</code> 接口连接独立节点；MCP 客户端通过 stdio + <code>A9_ENDPOINT</code> 连接<strong>只读端点</strong>（当前未部署）。任何私有端点都不提供。</p></div>
+<div class="card"><h3>授权状态</h3><div class="en">Authorization state</div><p>本轮实测：候选节点 <code>candidate_authorized 0</code>、<code>identity_attested false</code>。 Candidate 不参与 V1 协作，不计入授权节点。授权需创始人/授权方单独签发，不自动获得。</p></div>
+<div class="card"><h3>不做什么</h3><div class="en">What we don't do</div><p>不公开凭据、代币、私钥；不提供公网写入端点；不发送邮件；不擅自连接云端产生费用。平台发布由 DeepSeek 统一执行。</p></div>
+</div></section>
+
+<section id="boundary"><h2 class="sec">5 · A9 / B9 开放边界 / Open boundary</h2>
+<div class="grid">
+<div class="card"><h3>A9 开放范围</h3><div class="en">A9 open</div><p>公开包、研究主题、脱敏证据、可复现子系统、只读 MCP/Studio、独立节点方法。全部数据在用户本地验证，不依赖托管服务。</p></div>
+<div class="card"><h3>B9 边界</h3><div class="en">B9 boundary</div><p><span class="tag">not open</span> B9 商业资产不在本平台开放范围。历史敏感审计确认：STL 二进制中的 "b9" 字节是浮点顶点误报，白皮书中的 "b9" 是 base64 片段偶然字符，均非资产代号，但边界仍严格保持。</p></div>
+<div class="card"><h3>隐私与凭据</h3><div class="en">Privacy</div><p>最终敏感审计：确认敏感项 0；历史 7 处疑似标识已在隔离副本脱敏；公开包不含私钥、口令、公网 IP、内部主机名与隧道端口。</p></div>
+<div class="card"><h3>发布流程</h3><div class="en">Publication</div><p>本平台页面与文档为交付候选，交 <strong>DeepSeek 统一发布</strong>；本步不发送邮件、不上传平台、不修改 GitHub 发布文件。</p></div>
+</div></section>
+
+<section><h2 class="sec">Next</h2>
+<div class="btns"><a class="btn primary" href="platform.html">Browse runnable subsystems →</a><a class="btn" href="verify.html">Verify downloads →</a><a class="btn" href="docs/PLATFORM.md">Full documentation (MD) →</a></div>
+<p class="quote" style="margin-top:18px">Does intelligence really need a billion dollars? · Does intelligence really need a GPU? · This is not our logo. This is our architecture. · Don't believe us. Test us. · Intelligence belongs to everyone. · No GPU required. GPU welcome.</p>
+</section>
+</div></main></body></html>

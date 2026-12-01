@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260">
+<rect width="760" height="260" fill="#0b1220"/>
+<text x="24" y="30" fill="#dbe7f3" font-family="Segoe UI,Arial" font-size="17">Continuous A9 dynamics — step counts (log-scaled)</text>
+<text x="24" y="88" fill="#dbe7f3" font-family="Segoe UI,Arial" font-size="14">mother</text>
+<rect x="150" y="70" width="520" height="26" rx="4" fill="#ffb454"/>
+<text x="680" y="88" fill="#ffb454" font-family="Segoe UI,Arial" font-size="13">17,207,990</text>
+<text x="24" y="143" fill="#dbe7f3" font-family="Segoe UI,Arial" font-size="14">cloud</text>
+<rect x="150" y="125" width="495" height="26" rx="4" fill="#54c6ff"/>
+<text x="655" y="143" fill="#54c6ff" font-family="Segoe UI,Arial" font-size="13">7,890,760</text>
+<text x="24" y="198" fill="#dbe7f3" font-family="Segoe UI,Arial" font-size="14">candidate</text>
+<rect x="150" y="180" width="359" height="26" rx="4" fill="#55d68b"/>
+<text x="519" y="198" fill="#55d68b" font-family="Segoe UI,Arial" font-size="13">101,311</text>
+<text x="24" y="235" fill="#8fa6bf" font-family="Segoe UI,Arial" font-size="12">Snapshot 2026-12-01 08:47; mother resumed from checkpoint 17,196,000 after a silent stop.</text>
+</svg>

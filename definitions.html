@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers & Scope — A9</title><meta name="description" content="A9/SHAOHAO public research portal: verifiable dynamical system, ten research assets, two whitepapers.">
+<link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span><a href="index.html">Home</a><a href="user-entry.html">For you</a><a href="platform.html">Open Platform</a><a href="system.html">Run System</a><a href="library.html">Research Library</a><a href="whitepapers/cn.html">Whitepaper 中文</a><a href="whitepapers/en.html">Whitepaper EN</a><a href="definitions.html" style="color:var(--fg)">Numbers & Scope</a><a href="verify.html">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header><main><div class="wrap"><section style="border-top:0"><h2 class="sec">Numbers & Scope</h2>
+<p class="sub">These definitions prevent mixing different experimental scales.</p>
+<table>
+<tr><th>Claim</th><th>Exact definition / condition</th></tr>
+<tr><td>Recursive structure</td><td>9 nodes per unit; depth 3 = <strong>81 leaves</strong>; depth 2 = 9; depth 7 maximum = 531,441. “81” is leaf count, not an 81-dimensional state; the native state vector is 9-dimensional.</td></tr>
+<tr><td>Checkpoint size</td><td>Minimal 9-node core checkpoint ≈ <strong>36 KB</strong> (Windows/Linux isolated runs). Mother/cloud full body checkpoints are ≈512 KB and include state assets; <strong>they are not the same object</strong>.</td></tr>
+<tr><td>GPU speedup</td><td><strong>39.8×</strong> = CPU 1.974 s / GPU 0.0496 s on the <em>same</em> 10,000×9D pairwise-distance task (100M entries, RTX 3070, torch 2.14+cu126). It is not a general GPU speedup; GPU used 2.3 GB VRAM.</td></tr>
+<tr><td>CPU speed</td><td>Linux x86_64: 1,144 steps/s, 0.87 ms/step, 37.5 MB RSS; Windows: 607 steps/s, 1.63 ms/step, 36.8 MB RSS. Different hosts; not averaged.</td></tr>
+<tr><td>Long run</td><td>Snapshot 2026-12-01 08:47: mother 17,207,990; cloud 7,890,760; candidate 101,311 steps. Mother had a silent stop at 08:16 and resumed at 08:41 from checkpoint 17,196,000.</td></tr>
+<tr><td>ARC</td><td>LS20 120 steps, 2,200.992 s, official score 0.0, 0/7 levels, NOT_FINISHED. Interaction recorded; task not solved.</td></tr>
+<tr><td>Remote numeric</td><td>21.06 s end-to-end; 20.6 ms inside the gateway; SSH/helper transport is the dominant cost.</td></tr>
+<tr><td>Minimal core</td><td>Python 3.12 + numpy; 9 modules ≈73 KB; venv 63 MB; 9-node steady run. This is a minimal dynamics core, not a full resident agent.</td></tr>
+</table>
+<div class="note" style="margin-top:20px">No claim here is a benchmark against other systems. All figures are from named local experiments; negative results are retained.</div>
+</section></div></main>
+<footer><div class="wrap">A9 / SHAOHAO · 屈登飞 · Research portal candidate. No private keys, no resident state, no raw G1 data.
+<br>Official repository: <a href="https://github.com/quziheng9527-bot/SHAOHAO">https://github.com/quziheng9527-bot/SHAOHAO</a> · Release: <a href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2">v1.1.2</a></div></footer></body></html>

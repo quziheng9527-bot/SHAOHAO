@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 Minimal Core Size, Memory and CPU — A9</title><meta name="description" content="A9/SHAOHAO public research portal: verifiable dynamical system, ten research assets, two whitepapers.">
+<link rel="stylesheet" href="../css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span><a href="../index.html">Home</a><a href="../user-entry.html">For you</a><a href="../platform.html">Open Platform</a><a href="../system.html">Run System</a><a href="../library.html" style="color:var(--fg)">Research Library</a><a href="../whitepapers/cn.html">Whitepaper 中文</a><a href="../whitepapers/en.html">Whitepaper EN</a><a href="../workbench.html">Workbench</a><a href="../definitions.html">Numbers & Scope</a><a href="../verify.html">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header><main><div class="wrap"><section style="border-top:0"><p><a href="../library.html">← Research Library</a></p>
+<h1>最小核心体积、运行内存及 CPU 实测</h1><p class="sub">Minimal Core Size, Memory and CPU</p><div class="md"><h1>04 最小核心体积、运行内存及 CPU 实测</h1>
+<h1>Minimal Core Size, Memory and CPU</h1>
+<h2>中文</h2>
+<h3>实际发现</h3>
+<p>纯 numpy 动力学核心（9 模块约 73 KB）可独立运行。Windows：RSS 36.8 MB、607 步/s、1.63 ms/步；Linux x86_64：RSS 37.5 MB、1,144 步/s、0.87 ms/步；checkpoint 36 KB/约 4.7 ms。加 V1 身份+HTTP：venv 75.3 MB、RSS 46.1 MB、545 步/s。ARM64 QEMU 功能通过（非原生性能）。</p>
+<h3>原始代码 / 日志 / 数据</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>实测数字与条件</h3>
+<p>Python 3.12；numpy 2.5.5；9 节点稳态；81 固定节点 68.3 步/s、14.4 ms/步、221 KB checkpoint。</p>
+<h3>独立复现</h3>
+<p><code>min_run.py --steps 20000 --checkpoint-every 5000</code>；见 <code>internal minimal-node source (not published)</code>。</p>
+<h3>可公开图表 / 演示</h3>
+<ul>
+<li><code>figures/longrun_steps.svg</code></li>
+</ul>
+<h3>已验证 / 未验证</h3>
+<ul>
+<li>已验证：Windows/Linux 实测；checkpoint 恢复；ARM64 功能（QEMU）。</li>
+<li>未验证：原生 ARM 硬件性能；长时间高负载热稳定性。</li>
+</ul>
+<h2>English</h2>
+<h3>What was found</h3>
+<p>The pure-numpy dynamics core (9 modules, ~73 KB) runs standalone. Windows: 36.8 MB RSS, 607 steps/s, 1.63 ms/step; Linux x86_64: 37.5 MB, 1,144 steps/s, 0.87 ms/step; checkpoint 36 KB/4.7 ms. Adding V1 identity+HTTP: 75.3 MB venv, 46.1 MB RSS, 545 steps/s. ARM64 QEMU passes functionally (not native performance).</p>
+<h3>Code / logs / data</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>Measurements and conditions</h3>
+<p>Python 3.12；numpy 2.5.5；9 节点稳态；81 固定节点 68.3 步/s、14.4 ms/步、221 KB checkpoint。</p>
+<h3>Reproduction</h3>
+<p><code>min_run.py --steps 20000 --checkpoint-every 5000</code>；见 <code>internal minimal-node source (not published)</code>。</p>
+<h3>Public figures / demos</h3>
+<ul>
+<li><code>figures/longrun_steps.svg</code></li>
+</ul>
+<h3>Verified / unverified</h3>
+<ul>
+<li>Verified: Windows/Linux 实测；checkpoint 恢复；ARM64 功能（QEMU）。</li>
+<li>Unverified: 原生 ARM 硬件性能；长时间高负载热稳定性。</li>
+</ul></div>
+<div class="note" style="margin-top:26px">Public-page note: internal absolute paths were replaced. The authoritative status and numbers are the ones in this page and the downloadable research ZIP; unverified items are not claims.</div>
+</section></div></main>
+<footer><div class="wrap">A9 / SHAOHAO · 屈登飞 · Research portal candidate. No private keys, no resident state, no raw G1 data.
+<br>Official repository: <a href="https://github.com/quziheng9527-bot/SHAOHAO">https://github.com/quziheng9527-bot/SHAOHAO</a> · Release: <a href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2">v1.1.2</a></div></footer></body></html>

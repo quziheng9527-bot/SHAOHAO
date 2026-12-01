@@ -1,0 +1,242 @@
+{
+  "note": "SHAOHAO public whitelist v1.1.2; R151 served from release asset",
+  "source": "Work public_whitelist + final whitepaper 20261201 + platform status matrix",
+  "files": [
+    {
+      "path": "404.html",
+      "bytes": 1432,
+      "sha256": "549ebf8929ccf8742ebd08b8472c1a9a7770a471ecb1e56852abf29d646046c8"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 7003,
+      "sha256": "6fdab2c1baf802385bf835cae827b3da45d9aa9c0492146c187c2f049047c0f2"
+    },
+    {
+      "path": "ai_spec/A9_AI_SPEC_v1.0.md",
+      "bytes": 21129,
+      "sha256": "61556f737f6628aa3cc1c7a7944a84f6275150eb8ee94bd73d9ab8b2f03e391e"
+    },
+    {
+      "path": "assets/a9_logo.png",
+      "bytes": 412365,
+      "sha256": "51a7ad705e95ace235320920d3849d4c03a86a7904ddcc4b893f2c5f4525bbcc"
+    },
+    {
+      "path": "assets/hetero_bench.svg",
+      "bytes": 1325,
+      "sha256": "1b05cce1e0eefab680c136f32a44fd92e4813b06318931f5ef9667e29938559a"
+    },
+    {
+      "path": "assets/longrun_steps.svg",
+      "bytes": 1254,
+      "sha256": "c2b7cc3347069c8bd07ff2884438a7303e5b29acb60172b101b1e428b3ad3ab8"
+    },
+    {
+      "path": "assets/topology_8star.svg",
+      "bytes": 4380,
+      "sha256": "4a61581b6675d7e35570b83f3bfb123464d40650f1c6438ed4daa7f88461f3cd"
+    },
+    {
+      "path": "assets/whitepaper_page1.png",
+      "bytes": 132285,
+      "sha256": "3ff985e1bd7841aff4d57bff879380017056aa923bd9a10a4fe5e2d292b789fd"
+    },
+    {
+      "path": "capabilities.json",
+      "bytes": 9766,
+      "sha256": "233659b28d0330435c5229fbd9479cf6f8a1b56faac216fa8ed7e81a044cbfef"
+    },
+    {
+      "path": "css/style.css",
+      "bytes": 3427,
+      "sha256": "3578d44c85479ee3b0d9772fd8ed90fe65f09e0f5a186d1bdc57fc8c8af7bb6e"
+    },
+    {
+      "path": "definitions.html",
+      "bytes": 3339,
+      "sha256": "ce7883ccc896c6b53e68612de586fe388c7dcc07179ba05f65a6e462bd90b35c"
+    },
+    {
+      "path": "docs/EXTERNAL_AI_ONBOARDING.md",
+      "bytes": 17249,
+      "sha256": "2b0a0792f6e606b99712b215f3bab21609b10b7bb612e4fe6b669eca086d4d49"
+    },
+    {
+      "path": "docs/PLATFORM.md",
+      "bytes": 15278,
+      "sha256": "a51ebfa92488211955b9a7bef5d1f4d6814ee5564c7674be2f18136a4e417c9b"
+    },
+    {
+      "path": "downloads/a9_mcp_readonly-1.0.0-py3-none-any.whl",
+      "bytes": 5527,
+      "sha256": "fd5cb96e3912ae9c7328da3f39cee9b710d2ba4efb2fa0b0b7c4564a1e1f55f8"
+    },
+    {
+      "path": "downloads/A9_PUBLIC_PLATFORM_20261201.zip",
+      "bytes": 134348,
+      "sha256": "cab7a5272b2dec0b12e430acbda73a6447e985cf6aa8a49bdb45b17c667f9513"
+    },
+    {
+      "path": "downloads/A9_PUBLIC_RESEARCH_20261201.zip",
+      "bytes": 567007,
+      "sha256": "b89b9571a344d398c43a8705195c75887db51c4a47d6b74ff267ba952ebadef4"
+    },
+    {
+      "path": "downloads/SHA256SUMS.txt",
+      "bytes": 872,
+      "sha256": "08021990853943c98a51e857cdbe6deac7262e60f8fa5751b229bacc2c7df726"
+    },
+    {
+      "path": "downloads/THIRD_PARTY_LICENSES_R151.txt",
+      "bytes": 85962,
+      "sha256": "f800683f7b26fc3f62b69472e1ca6e63f89ec36f1c1b5ee4f0fdfd9ac2f0a397"
+    },
+    {
+      "path": "downloads/whitepaper_cn.html",
+      "bytes": 825352,
+      "sha256": "ec23f34dc2ca7fa65f8c29eb78ed5e69e5fd169c7f1b14e46de19869210c3c60"
+    },
+    {
+      "path": "downloads/whitepaper_cn.pdf",
+      "bytes": 4702951,
+      "sha256": "40f0ee991ba217a6ca69824c17bf6ba662e7af2c2a6f893c68b488e52a33dc3b"
+    },
+    {
+      "path": "downloads/whitepaper_en.html",
+      "bytes": 848569,
+      "sha256": "083f591ee4904a5927dac6341188b7d3a1b51a9a6959825e3d27170129b14a4f"
+    },
+    {
+      "path": "downloads/whitepaper_en.pdf",
+      "bytes": 1690259,
+      "sha256": "ad198732519efef505f11fa67cd3a63abad04b308a1a2f46d3c90a779486717f"
+    },
+    {
+      "path": "index.html",
+      "bytes": 3706,
+      "sha256": "3a193313aae455cf57b10055726957630984b9ab9201a058abd35be258b0a331"
+    },
+    {
+      "path": "library.html",
+      "bytes": 8485,
+      "sha256": "e759526af8bcff0013376915b202df2b7b3d114c01e69810d0f245a3794ab90e"
+    },
+    {
+      "path": "llms.txt",
+      "bytes": 6194,
+      "sha256": "f0d1e05154785ef24f711e80c7b564eff2f9ddd8ac6576b324ace191f9d553cb"
+    },
+    {
+      "path": "platform.html",
+      "bytes": 28759,
+      "sha256": "e1195a6a40292580cc6730ad13b50d1715afea4273bd1048fb6c89696044359b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1686,
+      "sha256": "414f7cb1072cba016933946e8271e1d31b0fec0cb06ed7787a24997a3d318fae"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 90,
+      "sha256": "535859a8303ed2c73da21d3fb7de33272cc84a54fed14b76b716900801d4edeb"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 4218,
+      "sha256": "761c6cf79dc412e2478231a5fcdfcde77bc4fac31f88eb701529f89d16d48961"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 1937,
+      "sha256": "b2c84f18e0a435cc00522abc0e95912154b95f17e20a38d70f60592647e51743"
+    },
+    {
+      "path": "system.html",
+      "bytes": 9795,
+      "sha256": "8cfae7fda415a17fb40e6bf139e3f44ea163409e06675f06de69c4ee622378bc"
+    },
+    {
+      "path": "topics/01_eight_point_star.html",
+      "bytes": 4904,
+      "sha256": "6d0a08fd50d58403df2bda549584d6a348bd72f57f5c738e2c2eab4c1e266253"
+    },
+    {
+      "path": "topics/02_dynamics_math.html",
+      "bytes": 4889,
+      "sha256": "12b49d4ba721888cfcd2f20c17d71e6809e14e629346f157ae53bf3354dd00b8"
+    },
+    {
+      "path": "topics/03_spatial_elastic.html",
+      "bytes": 4725,
+      "sha256": "59949efe8949e4327f694022c1f650d4a1bf0be1bc44329f802cde379bb8d4d6"
+    },
+    {
+      "path": "topics/04_minimal_core.html",
+      "bytes": 4487,
+      "sha256": "b4c2cf8aaf5fdab98d2c4570b1cad0e63139f53c5e5d063047da8b528b9f7bbb"
+    },
+    {
+      "path": "topics/05_longrun.html",
+      "bytes": 4549,
+      "sha256": "810fb31c19f7ac2cb589d3701f96cb3f0c070eda45c0fef40a56836dd2017995"
+    },
+    {
+      "path": "topics/06_cpu_reasoning.html",
+      "bytes": 4644,
+      "sha256": "b5de21fb4f081045c9c779b1db1eaa250f3cfb2616f8e3dbc98992fb0ccedc66"
+    },
+    {
+      "path": "topics/07_g1_body.html",
+      "bytes": 4468,
+      "sha256": "a64ab6e7a00cd1012add9285b75369715db47ba2bfc1d63059808230e1c4c598"
+    },
+    {
+      "path": "topics/08_arc.html",
+      "bytes": 4145,
+      "sha256": "9961064f906ceef27df7e116991c4f67aaf9ce223c9feb8ad714e03dd38742ea"
+    },
+    {
+      "path": "topics/09_language_action.html",
+      "bytes": 4909,
+      "sha256": "af9bbd540a86048f4d854f01d3f48356221c3a79d369e7e7f313418a27f07be4"
+    },
+    {
+      "path": "topics/10_indra_hetero.html",
+      "bytes": 5153,
+      "sha256": "f52e2a3ee87871fb7a1d5d76a777397df8bebbe68269bfe1175b29709454bec2"
+    },
+    {
+      "path": "topics/11_guanxiang.html",
+      "bytes": 10413,
+      "sha256": "ce6275e915c33db7f5b269d4b33a534741bc4dbbc02460ed1eb71fed26b08bfc"
+    },
+    {
+      "path": "user-entry.html",
+      "bytes": 15206,
+      "sha256": "2ebefc4401bbfd6513148dcd6e027173c7debd9709d75f2386f3d06ee624fe8e"
+    },
+    {
+      "path": "verify.html",
+      "bytes": 4112,
+      "sha256": "a806b7be52829c7db1973f366b765e444c7ae783d0d0152dbc2c2bf4c39a90e8"
+    },
+    {
+      "path": "whitepapers/cn.html",
+      "bytes": 825074,
+      "sha256": "cd1cc8d0a98c5495902cda9cd03fd104e28d191bb5efd0761e80117fc4a1638f"
+    },
+    {
+      "path": "whitepapers/en.html",
+      "bytes": 848292,
+      "sha256": "6fdaefba3f264784b2283fc58934a03ae3fca57db4c704f205da3811e0b141d0"
+    },
+    {
+      "path": "workbench.html",
+      "bytes": 3983,
+      "sha256": "abdb3afbfa02d3b89ae3c4b097028a1a2b1fba222782382f99e47f2c5035ce88"
+    }
+  ],
+  "count": 47
+}

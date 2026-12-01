@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 Native Eight-Point Star and Center Recursion — A9</title><meta name="description" content="A9/SHAOHAO public research portal: verifiable dynamical system, ten research assets, two whitepapers.">
+<link rel="stylesheet" href="../css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span><a href="../index.html">Home</a><a href="../user-entry.html">For you</a><a href="../platform.html">Open Platform</a><a href="../system.html">Run System</a><a href="../library.html" style="color:var(--fg)">Research Library</a><a href="../whitepapers/cn.html">Whitepaper 中文</a><a href="../whitepapers/en.html">Whitepaper EN</a><a href="../workbench.html">Workbench</a><a href="../definitions.html">Numbers & Scope</a><a href="../verify.html">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header><main><div class="wrap"><section style="border-top:0"><p><a href="../library.html">← Research Library</a></p>
+<h1>原生八芒星结构与中心递归连接</h1><p class="sub">Native Eight-Point Star and Center Recursion</p><div class="md"><h1>01 原生八芒星结构与中心递归连接</h1>
+<h1>Native Eight-Point Star and Center Recursion</h1>
+<h2>中文</h2>
+<h3>实际发现</h3>
+<p>9 个节点：中心 4 + 8 个外点；20 条无向边（8 辐条 + 8 环 + 4 对角）；中心度 8，外点度 4；行随机归一化。中心节点递归生成 9 个子节点，depth 2=9、depth 3=81、depth 7=531441。弹性扩缩保留中心状态。</p>
+<h3>原始代码 / 日志 / 数据</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>实测数字与条件</h3>
+<p>W 形状 9×9；20 条边；中心度 8；外点度 4；行和 1.0。原生运行观察到 depth 3=81；候选节点曾原生扩至 depth 4=729 后回落。</p>
+<h3>独立复现</h3>
+<p>在隔离包导入 <code>_build_adjacency()</code>，打印 shape/degree/row_sum；运行 <code>ElasticA9(depth=3).count_a9()</code> 得 81；不启动母体。</p>
+<h3>可公开图表 / 演示</h3>
+<ul>
+<li><code>figures/topology_8star.svg</code></li>
+<li><code>figures/whitepaper_page1.png</code></li>
+</ul>
+<h3>已验证 / 未验证</h3>
+<ul>
+<li>已验证：拓扑矩阵、递归计数、扩缩保留中心状态、原生 81→729→81 观察。</li>
+<li>未验证：八芒星结构相对其他拓扑的功能优势；更大深度下的稳定性与代价。</li>
+</ul>
+<h2>English</h2>
+<h3>What was found</h3>
+<p>9 nodes: center 4 + 8 outer points; 20 undirected edges (8 spokes + 8 ring + 4 diagonals); center degree 8, outer degree 4; row-stochastic. The center recursively spawns 9 children: depth 2=9, depth 3=81, depth 7=531,441. Expand/shrink preserves the center state.</p>
+<h3>Code / logs / data</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>Measurements and conditions</h3>
+<p>W 形状 9×9；20 条边；中心度 8；外点度 4；行和 1.0。原生运行观察到 depth 3=81；候选节点曾原生扩至 depth 4=729 后回落。</p>
+<h3>Reproduction</h3>
+<p>在隔离包导入 <code>_build_adjacency()</code>，打印 shape/degree/row_sum；运行 <code>ElasticA9(depth=3).count_a9()</code> 得 81；不启动母体。</p>
+<h3>Public figures / demos</h3>
+<ul>
+<li><code>figures/topology_8star.svg</code></li>
+<li><code>figures/whitepaper_page1.png</code></li>
+</ul>
+<h3>Verified / unverified</h3>
+<ul>
+<li>Verified: 拓扑矩阵、递归计数、扩缩保留中心状态、原生 81→729→81 观察。</li>
+<li>Unverified: 八芒星结构相对其他拓扑的功能优势；更大深度下的稳定性与代价。</li>
+</ul></div>
+<div class="note" style="margin-top:26px">Public-page note: internal absolute paths were replaced. The authoritative status and numbers are the ones in this page and the downloadable research ZIP; unverified items are not claims.</div>
+</section></div></main>
+<footer><div class="wrap">A9 / SHAOHAO · 屈登飞 · Research portal candidate. No private keys, no resident state, no raw G1 data.
+<br>Official repository: <a href="https://github.com/quziheng9527-bot/SHAOHAO">https://github.com/quziheng9527-bot/SHAOHAO</a> · Release: <a href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2">v1.1.2</a></div></footer></body></html>

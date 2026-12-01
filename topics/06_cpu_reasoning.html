@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 CPU Mathematical Reasoning and Real Tasks — A9</title><meta name="description" content="A9/SHAOHAO public research portal: verifiable dynamical system, ten research assets, two whitepapers.">
+<link rel="stylesheet" href="../css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span><a href="../index.html">Home</a><a href="../user-entry.html">For you</a><a href="../platform.html">Open Platform</a><a href="../system.html">Run System</a><a href="../library.html" style="color:var(--fg)">Research Library</a><a href="../whitepapers/cn.html">Whitepaper 中文</a><a href="../whitepapers/en.html">Whitepaper EN</a><a href="../workbench.html">Workbench</a><a href="../definitions.html">Numbers & Scope</a><a href="../verify.html">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header><main><div class="wrap"><section style="border-top:0"><p><a href="../library.html">← Research Library</a></p>
+<h1>CPU 数学推理与真实任务计算</h1><p class="sub">CPU Mathematical Reasoning and Real Tasks</p><div class="md"><h1>06 CPU 数学推理与真实任务计算</h1>
+<h1>CPU Mathematical Reasoning and Real Tasks</h1>
+<h2>中文</h2>
+<h3>实际发现</h3>
+<p>四态判定（ENTAILED/REFUTED/INCONSISTENT/UNDERDETERMINED）在 5 个任务上与 Z3/SymPy 结果一致（5/5）；最小复用 22 KB + z3 20.9 MB，单次判定中位 5.55 ms。远程 numeric_gateway 真实返回 <code>x=7,y=4</code>（x²+y²=65）与 <code>x=7,y=3</code>（x+y=10,x−y=4）；端到端 21.06 s，Gateway 内部 20.6 ms。</p>
+<h3>原始代码 / 日志 / 数据</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>实测数字与条件</h3>
+<p>5 任务×4 实现正确率 5/5；最小包中位 5.55 ms；R151 case3 可执行；远程 21 s 主要来自 SSH/helper。</p>
+<h3>独立复现</h3>
+<p>R151 <code>repro/cases/verify.py</code>；或向既有 Compute Gateway 发 <code>a9_numeric_gateway</code> 受控约束文本。</p>
+<h3>可公开图表 / 演示</h3>
+<ul>
+<li>（无新增图；见证据路径）</li>
+</ul>
+<h3>已验证 / 未验证</h3>
+<ul>
+<li>已验证：Z3 之上的四态封装；数值结果可复算；远程真实调用。</li>
+<li>未验证：不是新求解器；自然语言泛化、低延迟远程不成立。</li>
+</ul>
+<h2>English</h2>
+<h3>What was found</h3>
+<p>Four-state verdicts agree with Z3/SymPy on 5/5 tasks; minimal reuse is 22 KB + 20.9 MB z3, median 5.55 ms per verdict. Remote numeric_gateway returned x=7,y=4 (x²+y²=65) and x=7,y=3 (x+y=10,x−y=4); 21.06 s end-to-end, 20.6 ms inside the gateway.</p>
+<h3>Code / logs / data</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>Measurements and conditions</h3>
+<p>5 任务×4 实现正确率 5/5；最小包中位 5.55 ms；R151 case3 可执行；远程 21 s 主要来自 SSH/helper。</p>
+<h3>Reproduction</h3>
+<p>R151 <code>repro/cases/verify.py</code>；或向既有 Compute Gateway 发 <code>a9_numeric_gateway</code> 受控约束文本。</p>
+<h3>Public figures / demos</h3>
+<ul>
+<li>（无新增图；见证据路径）</li>
+</ul>
+<h3>Verified / unverified</h3>
+<ul>
+<li>Verified: Z3 之上的四态封装；数值结果可复算；远程真实调用。</li>
+<li>Unverified: 不是新求解器；自然语言泛化、低延迟远程不成立。</li>
+</ul></div>
+<div class="note" style="margin-top:26px">Public-page note: internal absolute paths were replaced. The authoritative status and numbers are the ones in this page and the downloadable research ZIP; unverified items are not claims.</div>
+</section></div></main>
+<footer><div class="wrap">A9 / SHAOHAO · 屈登飞 · Research portal candidate. No private keys, no resident state, no raw G1 data.
+<br>Official repository: <a href="https://github.com/quziheng9527-bot/SHAOHAO">https://github.com/quziheng9527-bot/SHAOHAO</a> · Release: <a href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2">v1.1.2</a></div></footer></body></html>

@@ -1,0 +1,56 @@
+# Shaohao (A9) — Dynamical System on Recursive Topologies
+
+> A 9-node recursive-topology dynamical system with a fixed mathematical structure,
+> replaceable computation, and a verified offline distribution. Not a language model.
+> No GPU, external model, or API key is required for the core.
+
+This portal is the public research and distribution entry. Claims below carry a
+verification or download entry point. Unverified capabilities are not listed.
+
+# Start here
+
+- [Six user doors](https://quziheng9527-bot.github.io/SHAOHAO/user-entry.html): for ordinary users, independent researchers, university researchers, robotics companies, chip companies and AI research teams. Each answers five questions (what it does / try now / your own data / verify yourself / join) without requiring architecture knowledge or code.
+- [Open Platform — runnable subsystems](https://quziheng9527-bot.github.io/SHAOHAO/platform.html): ten subsystems, each with standalone entry, source or executable asset, dependencies and hardware, a minimal example, real data and reproduction, API, verified capabilities and limits. Use one subsystem, or run the whole system — no unrelated dependency is required. Unopened and unverified capabilities are explicitly labelled, not promised.
+- [Run the whole system](https://quziheng9527-bot.github.io/SHAOHAO/system.html): whole-system entry, standalone node deployment, state save/restore, authorized connection, and the A9/B9 open boundary. Honest status: the mother system is NOT public; what you can run is the portable package, the reproducible subsystems, and an independent node you deploy yourself.
+- [Full platform documentation (machine-readable)](https://quziheng9527-bot.github.io/SHAOHAO/docs/PLATFORM.md): all ten subsystem contracts plus the whole-system entry in one Markdown file.
+- [Research Library](https://quziheng9527-bot.github.io/SHAOHAO/library.html): ten research assets plus one new observation study, including topology, dynamics, spatial encoding, minimal core, long-run, CPU reasoning, G1 data assets, ARC interaction, language/action, Indra-net/hetero compute, and Guanxiang.
+- [Numbers & Scope](https://quziheng9527-bot.github.io/SHAOHAO/definitions.html): exact definitions for 81 leaves, 36 KB minimal checkpoint, 39.8× GPU limit, ARC 0/7, remote transport.
+- [Verify](https://quziheng9527-bot.github.io/SHAOHAO/verify.html): hashes and reproduction entry.
+- [Workbench](https://quziheng9527-bot.github.io/SHAOHAO/workbench.html): four modes and current availability.
+- [中文白皮书](https://quziheng9527-bot.github.io/SHAOHAO/whitepapers/cn.html)
+- [English whitepaper](https://quziheng9527-bot.github.io/SHAOHAO/whitepapers/en.html)
+- [Machine-readable capabilities](https://quziheng9527-bot.github.io/SHAOHAO/capabilities.json)
+- [AI operation spec](https://quziheng9527-bot.github.io/SHAOHAO/ai_spec/A9_AI_SPEC_v1.0.md) (appendix E = Guanxiang research layer, not a product capability)
+
+# For external AI: discover / understand / judge / call
+
+1. Discover: this llms.txt, then capabilities.json. 2. Understand: ai_spec/A9_AI_SPEC_v1.0.md and the six user doors. 3. Judge: each capability entry carries `status` (verified / research) and an explicit `boundary`; respect it — `research` is not `verified`, package self-test is integrity not ability. 4. Call: local read-only stdio endpoint (four tools) or loopback numeric gateway (requires the runtime); no public endpoint, no API key for anyone. Empty result means "this instance has no such history", not "no capability". To judge the Guanxiang study, read topics/11_guanxiang.html: independent instance verified, mother path located but NOT executed.
+
+To judge whether a capability is actually runnable, read platform.html and docs/PLATFORM.md: each subsystem lists a standalone entry, dependencies, a minimal example, real measured data and explicit limits. Honest exceptions as of 2026-12-01: MCP four tools are installable and declared but live tool calls are NOT verified because the local read-only endpoint is not deployed; the Studio demo passed py_compile but this session's launch was blocked; the Guanxiang source is not distributed (internal paths / local model hashes) though its method and evidence are public. Never answer that the mother system or V1 identity is public — it is not. B9 commercial assets are outside the open boundary.
+
+# Local compute (offline, no account)
+
+Windows x64 portable R151 — unzip and run; no Python/PATH/network required.
+
+- Download: https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/SHAOHAO-Lite-Win64-portable-R151-20261201.zip
+- SHA256: `d7bea02090e9c6b3f284797f618da58d40f9d83c00a16bd2032254b620a01772`
+- Start: double-click `启动少昊.bat` (or `runtime\python.exe -B -X utf8 core\a9_launch.py`)
+- Commands: `:run 2000`, `:calc x*x+y*y==65, x+y==11, x>y`, `:save`, `:saves`, `:restore <file>`, `:res`, `:stop`
+- State is written only to the package's own `a9_state/`.
+- Offline boundary: no registration, no network, no auto-join, no mother data/keys/traces, no remote compute, no Indra-net client.
+
+# Public verification
+
+- R151 public release: https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2
+- R151 asset SHA256: `8aaca480001e9be3d89727b8a5d71f5ae1daaf68a6c48168b251d9278c973823`
+- Ten repro cases: https://github.com/quziheng9527-bot/SHAOHAO/blob/main/repro/cases/verify.py
+- Research ZIP (ten topics; no raw private data): https://quziheng9527-bot.github.io/SHAOHAO/downloads/A9_PUBLIC_RESEARCH_20261201.zip
+
+# Availability (do not over-read)
+
+- Standalone offline: **available**.
+- Capability update: **manual / pending**; no automatic update promise.
+- Remote compute: **HOLD**; operator-only loopback gateway, no customer credentials or public endpoint.
+- Network collaboration: **HOLD**; no external node join, no customer certificate issuance.
+- Candidate nodes are unattested and must not be counted as authorized collaborators.
+- No AGI, consciousness, autonomy, or benchmark-superiority claim. Negative results are retained (ARC 0/7; 27-cell spatial no advantage at that scale; one recorded mother stop/recovery).

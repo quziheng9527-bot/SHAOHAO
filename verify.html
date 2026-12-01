@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify — A9 / SHAOHAO</title><meta name="description" content="A9/SHAOHAO public research portal: verifiable dynamical system, ten research assets, two whitepapers.">
+<link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span><a href="index.html">Home</a><a href="user-entry.html">For you</a><a href="platform.html">Open Platform</a><a href="system.html">Run System</a><a href="library.html">Research Library</a><a href="whitepapers/cn.html">Whitepaper 中文</a><a href="whitepapers/en.html">Whitepaper EN</a><a href="workbench.html">Workbench</a><a href="definitions.html">Numbers & Scope</a><a href="verify.html" style="color:var(--fg)">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header><main><div class="wrap"><section style="border-top:0"><h2 class="sec">Don't believe us. Test us.</h2>
+<p class="sub">Three levels: download integrity, public repro entry, and the research library.</p>
+<div class="grid">
+<div class="card"><h3>0 · R151 portable</h3><p>Windows x64 offline customer package; unzip and run.</p>
+<pre>d7bea02090e9c6b3f284797f618da58d40f9d83c00a16bd2032254b620a01772</pre>
+<a class="btn primary" href="https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/SHAOHAO-Lite-Win64-portable-R151-20261201.zip">Download R151 portable</a></div>
+<div class="card"><h3>1 · R151 release</h3><p>Download the public ZIP and compare SHA256.</p>
+<pre>8aaca480001e9be3d89727b8a5d71f5ae1daaf68a6c48168b251d9278c973823</pre><a class="btn primary" href="https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/A9_SHAOHAO_PUBLIC_FINAL_R151_20261130.zip" rel="noopener">Download R151 ZIP</a></div>
+<div class="card"><h3>2 · Ten cases</h3><p>Run the public self-checking entry in the repository.</p>
+<pre>python repro/cases/verify.py</pre><a class="btn" href="https://github.com/quziheng9527-bot/SHAOHAO/blob/main/repro/cases/verify.py" rel="noopener">Open verify.py</a></div>
+<div class="card"><h3>3 · Research assets</h3><p>Download the ten-topic ZIP; verify its SHA256.</p>
+<pre>7b9f8d04cc775ae569eb505387c113a8b50ce2bb46789dee2d4e6342ddc91e01</pre><a class="btn" href="downloads/A9_PUBLIC_RESEARCH_20261201.zip">Download research ZIP</a></div>
+</div>
+<h2 class="sec" style="margin-top:44px">Local verification commands</h2>
+<pre># R151
+curl -L -o R151.zip "https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/A9_SHAOHAO_PUBLIC_FINAL_R151_20261130.zip"
+sha256sum R151.zip   # 8aaca480001e9be3d89727b8a5d71f5ae1daaf68a6c48168b251d9278c973823
+
+# research package
+sha256sum A9_PUBLIC_RESEARCH_20261201.zip   # 7b9f8d04cc775ae569eb505387c113a8b50ce2bb46789dee2d4e6342ddc91e01
+
+# whitepapers
+sha256sum whitepaper_cn.pdf   # 233290a7e7fbdd8e50925c3a3448afc31e2364c5519c15d7593e69b077854d9b
+sha256sum whitepaper_en.pdf   # 3eb9c22ee283336d3f69604b5c1832fff88859066d34ee0fe2dbd96f6c3fb9d7
+
+# R151 portable
+sha256sum SHAOHAO-Lite-Win64-portable-R151-20261201.zip   # d7bea02090e9c6b3f284797f618da58d40f9d83c00a16bd2032254b620a01772</pre>
+<div class="note">The site itself is static and has no tracking, no external scripts and no API key. It does not run the resident agent.</div>
+</section></div><p><strong>大文件下载：</strong>R151 37 MB 由 GitHub Release 提供，支持 Range/断点续传：<code>curl -L -C - -o SHAOHAO...zip URL</code>，完成后用 <code>certutil -hashfile ... SHA256</code> 或 <code>sha256sum</code> 对照 <code>d7bea020…a01772</code>。</p></main>
+<footer><div class="wrap">A9 / SHAOHAO · 屈登飞 · Research portal candidate. No private keys, no resident state, no raw G1 data.
+<br>Official repository: <a href="https://github.com/quziheng9527-bot/SHAOHAO">https://github.com/quziheng9527-bot/SHAOHAO</a> · Release: <a href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2">v1.1.2</a></div></footer></body></html>

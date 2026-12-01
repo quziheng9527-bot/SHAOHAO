@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Platform — runnable subsystems — A9 / SHAOHAO</title><meta name="description" content="Every SHAOHAO subsystem that can actually be run: what it does, how to run it standalone, source or executable assets, dependencies and hardware, a minimal example, real experimental data and reproduction, API calls, verified capabilities and current limits. Unopened and unverified capabilities are labelled, not promised.">
+<link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap"><section class="hero" style="border-top:0"><div class="card"><h3>状态四分类 / Four status classes</h3><div class="en">Read this before running anything</div><ul><li><strong>公网独立运行通过：</strong>十案例复现、最小动力学核心、独立节点（R151）、异构 CPU 基准。</li><li><strong>部分接口验证：</strong>MCP 可安装且 initialize/tools/list 通过；tools/call 需只读端点，未验证。</li><li><strong>历史研究验证：</strong>Studio 历史 HTTP 200、网络状态、中文指代、视觉几何、观象反事实；这些是本轮历史证据，不等于当前公网可运行。</li><li><strong>暂未公开/运行限制：</strong>Network status 读取内部拓扑；Chinese coreference / Visual geometry 无独立公开源码；Studio 需外部 Gradio；Guanxiang 源码含内部路径/模型哈希，明确受限。</li></ul><p>完整状态矩阵与可下载源码包：<a href="downloads/A9_PUBLIC_PLATFORM_20261201.zip">A9_PUBLIC_PLATFORM_20261201.zip</a>。不得把历史验证或部分接口验证表述为完整公网可运行。</p></div></section>
+<div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span>
+<a href="index.html">Home</a><a href="user-entry.html">For you</a><a href="library.html">Research Library</a>
+<a href="platform.html" style="color:var(--fg)">Open Platform</a><a href="system.html">Run System</a>
+<a href="whitepapers/cn.html">Whitepaper 中文</a><a href="whitepapers/en.html">Whitepaper EN</a>
+<a href="workbench.html">Workbench</a><a href="definitions.html">Numbers &amp; Scope</a><a href="verify.html">Verify</a>
+<a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header>
+<main><div class="wrap"><section style="border-top:0">
+<h1 class="sec">Open Platform · 可实际运行的子系统</h1>
+<p class="sub">This page is about <strong>use</strong>, not display.  For every subsystem we state: what it does and when to use it · a standalone entry · source or executable asset · dependencies and hardware · a minimal example · real data and how to reproduce · the API · what is verified and what is still limited. Use one subsystem, or the whole system — <strong>no unrelated dependency is required</strong>.</p>
+<p class="quote" style="color:var(--gold)">Don't believe us. Test us. — 不要相信我们，自己验证。</p>
+<div class="note">Reading guide: <span class="tag">verified</span> = actually executed this session, with a command and output. <span class="tag">research</span> = real experiment with a stated scope, evidence published, not a product capability. <span class="tag">not open</span> = located but deliberately not published (mother system, V1 private keys, checkpoints, private endpoints). Nothing here is a concept passed off as an implementation.</div>
+<div class="btns" style="margin-top:14px">
+<a class="btn" href="#repro">1 · Math repro</a><a class="btn" href="#minimal">2 · Minimal dynamics</a>
+<a class="btn" href="#node">3 · Independent node</a><a class="btn" href="#hetero">4 · Heterogeneous compute</a>
+<a class="btn" href="#mcp">5 · MCP read-only</a><a class="btn" href="#studio">6 · Studio demo</a>
+<a class="btn" href="#netstat">7 · Network status</a><a class="btn" href="#coref">8 · Reference demo</a>
+<a class="btn" href="#vision">9 · Visual geometry</a><a class="btn" href="#guanxiang">10 · Guanxiang</a>
+<a class="btn primary" href="system.html">Run the whole system →</a>
+</div>
+</section>
+
+<section id="repro"><h2 class="sec">1 · 数学复现十案例 / Math reproduction (10 cases)</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>十条独立可执行的数学案例：收缩、矩、四态判定、有向谱、有限时间共识、秩、量化相位、反馈、消失计数与谓词。适合独立复核论文数字、做"最小可复现"对照、验证版本是否被篡改。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p>公开包 <code>repro/cases/verify.py</code>（十案例在 <code>cases/</code>，辅助在 <code>lib/</code>）。入口不是 <code>repro/cases/verify.py</code>——请在 <code>repro/cases/</code> 目录运行。随 R151 ZIP 分发，见 <a href="downloads/">downloads</a>。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>Python 3.12；numpy 2.5.4；z3 5.4.1（仅 case3 四态判定需要）。CPU 即可，无 GPU、无网络。缺 z3 时 case3 报 <code>ModuleNotFoundError</code>，其余九条仍可跑——这是依赖分离，不是能力缺失。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>cd repro/cases &amp;&amp; python verify.py</code><br>只看一条：<code>python case1_contraction.py</code></p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>本轮实测：<strong>10/10 pass，退出码 0</strong>。收缩平稳误差 2.22e-16、细致平衡 0、非单位特征值 0.775、收缩界 0.600625；矩 200 组 / 3170 点、平方与四次不一致 0。黄金值见 <code>EXPECTED.json</code>。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p>命令行程序，输出 JSON 到 stdout；<code>cases[]</code> 每项含 <code>case</code> 与 <code>pass</code>，顶层 <code>passed/total</code>。以退出码为最终判据（0 = 全过）。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> 十条全过、断言固定、失败非零退出。<span class="tag">research</span> 不是新数学算法；外部独立采用与更大规模数值稳定性未验证。</p></div>
+</div></section>
+
+<section id="minimal"><h2 class="sec">2 · 最小动力学核心 / Minimal dynamics core</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>纯 numpy 的真实动力学内核（9 模块约 73 KB），9 节点稳态与 81 节点弹性伸缩。适合资源受限环境、嵌入式对照、教学演示"固定结构动力学如何步进与保存"。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p><code>min_run.py</code> + <code>a9_runtime/dynamics/</code>。本轮以隔离环境实跑；源码位于研究 staging，<strong>公开交付需 DeepSeek 统一整理后随研究资产发布</strong>（不虚构公开下载链接）。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>仅 numpy；可选 PyJWT + cryptography（V1 身份，可关闭）。不加载 MuJoCo / spaCy / Gradio / 语言模型 / GUI。普通 CPU、约 40 MB 内存即可，无 GPU。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>python min_run.py --steps 2000 --checkpoint-every 1000 --depth 3 --seed 7 --out OUT</code><br>完整 20k 步示例：<code>--steps 20000 --checkpoint-every 5000</code></p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>本轮实测 2000 步：<strong>206.7 步/s、RSS 39.8 MB、checkpoint 36,393 B、平均保存 0.02 s、wall 9.676 s</strong>。观察到弹性事件 expand→shrink→shrink，depth 3。历史量级：Windows 600–1200 步/s、Linux x86_64 约 1144 步/s（不同机器/配置）。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p>命令行 + 可选 <code>--http</code> 暴露本地只读状态。输出 <code>metrics.json</code>（steps / steps_per_s / rss_mb / checkpoints / imports 等）与 <code>experience.jsonl</code>。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> 2000 步实跑、checkpoint 保存与恢复一致性断言（restore 后 count_a9 相等）通过；导入检查确认未加载大型依赖。<span class="tag">research</span> 原生 ARM 硬件性能未验证（仅 QEMU 功能通过）；长时间高负载热稳定性未验证。</p></div>
+</div></section>
+
+<section id="node"><h2 class="sec">3 · 独立动力学节点 / Independent dynamics node</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>一个具备原生 ElasticA9 动力学、独立身份与本地 HTTP 的节点，可被发现、可注入 9D 扰动。适合研究节点部署、状态保存恢复、授权连接模型；<strong>不是母系统</strong>。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p><code>minimal_node.py</code>（配 <code>a9_runtime/</code>、<code>shaohao_v1.py</code>）；R151 最小节点交接包 <code>A9_R151_MIN_NODE.zip</code> 含 manifest / SHA256 / ARM wheels 清单。部署细节见 <a href="system.html">Run System</a>。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>numpy + 标准库 <code>http.server</code>；可选 V1 身份依赖。CPU、单核可跑，约 40 MB 内存。默认仅监听 <code>127.0.0.1</code>。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>python minimal_node.py --port 18738</code>（示例，端口可改）<br>然后 <code>curl http://127.0.0.1:18738/health</code></p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>本轮实读存活节点：<code>step 476000</code>、<code>depth 3</code>、<code>nodes 81</code>、独立 DID <code>did:key:z6Mkh…</code>、<code>loopback_only true</code>、<code>candidate true</code>、<code>identity_attested false</code>。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p><code>GET /health</code>（状态 / DID / 授权标志）、<code>GET /state</code>（step / depth / nodes / center）、<code>GET /experience</code>、<code>POST /task</code>（提交带 input/action/result/feedback 的经历或 9D 扰动）。全部本地。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> health/state 实读、连续步进、独立身份。<span class="tag">research</span> 候选节点<strong>未授权</strong>、身份未签发、不参与 V1 协作；<strong>不公开任何私钥</strong>。母体接入（把计算 P 作为 event_P 走 Pe→Pf→step）已定位但<strong>未执行</strong>。</p></div>
+</div></section>
+
+<section id="hetero"><h2 class="sec">4 · 异构计算基准 / Heterogeneous compute</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>真实 9D 轨迹的两两距离矩阵，同一数据同数学，CPU 与 GPU 对照。适合测量本机加速比、验证 CPU/GPU 结果一致性、理解"外部算力不等于自身计算"。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p><code>hetero_bench.py</code> + 能力卡 <code>CAPABILITY_CARD.md</code>。源码位于研究 staging，公开交付需统一整理；轨迹数据不随包分发（只读引用），避免泄露私人数据。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>numpy、psutil；GPU 路径需 torch + CUDA（可选，缺失时 CPU 路径仍可用）。本轮 CPU 路径无 GPU 也能跑；有 RTX 3070 时自动启用 GPU。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>python hetero_bench.py --rows 200 --repeats 1 --data &lt;your.jsonl.gz&gt;</code><br>数据是任意含 <code>state_after[9]</code> 的 jsonl.gz（自带数据可用）。</p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>本轮实测 rows=200：<strong>40,000 矩阵项，CPU/GPU max_abs_diff = 0.0、mean_abs_diff = 0.0、allclose(1e-4) = true</strong>；CPU 中位 0.0036 s、GPU 设备 RTX 3070 Laptop。历史 10k 子集：CPU 1.974 s vs GPU 0.0496 s。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p>命令行输出 JSON：<code>cpu</code>/<code>gpu</code> 各含 runs、median_wall_s、rss_mb；<code>consistency</code> 含 max_abs_diff 与 allclose；<code>completed</code> 时间戳。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> CPU/GPU 同结果、基准可复现。<span class="tag">research</span> 加速比依赖具体硬件；<strong>GPU 只是外部加速器，不证明 A9 自身计算</strong>。历史轨迹不公开。</p></div>
+</div></section>
+
+<section id="mcp"><h2 class="sec">5 · MCP 只读服务 / MCP read-only server</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>stdio JSON-RPC 的四个只读工具，供外部 AI / 客户端以标准 MCP 协议读取健康、计算对象、结构化输出与事件台账。适合安全集成：<strong>全 GET、无写、无 POST、不连私有端点</strong>。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p>可安装包 <a href="downloads/A9_PUBLIC_PLATFORM_20261201.zip"><code>a9_mcp_readonly-1.0.0-py3-none-any.whl</code></a>（公开包 <code>04_mcp_packages/</code>）。入口 <code>python -m a9_mcp_readonly</code>。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>纯 Python，标准库即可（whl 无第三方依赖）。无需 GPU。需要一个只读 HTTP 端点；环境变量 <code>A9_ENDPOINT</code>（默认 <code>http://127.0.0.1:8791</code>）、<code>A9_MCP_TIMEOUT</code>。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>pip install a9_mcp_readonly-1.0.0-py3-none-any.whl</code><br><code>python -m a9_mcp_readonly</code>（stdio，发送 initialize 后 tools/list）</p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>本轮实测：whl 离线安装成功、import OK；<code>initialize</code> 返回协议 <code>2024-11-05</code>；<code>tools/list</code> 返回 <code>a9_health, a9_computation_objects, a9_structured_latest, a9_events_tail</code>。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p>四工具映射 GET：<code>/health</code>、<code>/computation_objects</code>、<code>/structured/latest</code>、<code>/events/tail?limit=N</code>（1–50）。<code>tools/call</code> 传 <code>{"name":..., "arguments":{}}</code>。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> 可安装、协议握手、四工具声明。<span class="tag">research</span> <strong>本轮四工具实时调用未复现：本地只读端点未部署（本地只读端点未部署）</strong>。端点由授权方提供；工具的真实数据返回需在端点上线后验证，不以声明冒充调用成功。</p></div>
+</div></section>
+
+<section id="studio"><h2 class="sec">6 · Studio 只读演示 / Gradio demo</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>只读轻量 Web 演示，用 Gradio 展示随仓库分发的能力清单与黄金值。适合快速可视化了解，<strong>不是母系统</strong>，无写、无 POST、无检查点/轨迹/密钥/GPU/外部模型。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p><code>a9_studio_app/app.py</code> + <code>requirements.txt</code>（<code>gradio&gt;=4.44</code>）+ Dockerfile + 部署元数据。可作为 Hugging Face Space / ModelScope Studio 部署。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>Python 3.12 + gradio（本环境 6.29.1）。CPU，无需 GPU。部署配置固定 SDK 5.49.1。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>pip install -r requirements.txt &amp;&amp; python app.py</code><br>访问 <code>http://127.0.0.1:7860</code></p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>历史验证证据：py_compile OK、本地 HTTP 200、13 组件 / 1 依赖、四条只读路由。<strong>本轮复现受阻</strong>：gradio 6.29.1 在本环境 import 即静默阻塞，未取得本轮 HTTP 200——如实记录，保留历史证据，不冒称本轮通过。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p>UI 四个标签对应 <code>health</code>、<code>computation_objects</code>、<code>structured/latest</code>、<code>events/tail</code>，均为只读展示。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> py_compile 通过、配置与组件已核。<span class="tag">research</span> 本轮运行阻塞、公开端点未部署（平台链接待授权回填）。</p></div>
+</div></section>
+
+<section id="netstat"><h2 class="sec">7 · 网络状态观察 / Network status</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>只读汇总节点发现、授权状态、真实动力学实例与计算协作。适合查看"当前有哪些实例在线、谁被授权、云端是否可达"，不重启节点、不注入事件。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p><code>a9_netstatus.py</code>（只读状态聚合）。源码位于研究 staging；公开的是其输出口径与说明，不暴露内部路径。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>Python 标准库 + 本地状态文件。CPU 即可，无 GPU、无外部服务依赖。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>python a9_netstatus.py</code> → 输出 JSON 到 stdout</p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>本轮实测：online_nodes 1、real_dynamics 1、<code>mother_step 18,099,790</code>、<code>candidate_step 483,346</code>、candidate_authorized 0、<code>cloud_http false</code>（云端隧道当前关闭，如实反映）。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p>命令行 JSON：online_nodes / real_dynamics_instances / dynamics / candidate_nodes_online / candidate_authorized / valid_connections。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> 真实运行、状态字段可核。<span class="tag">research</span> 离家运行需要网络与授权；候选节点不参与协作；云端离线时相关字段为 null/false，不伪造在线。</p></div>
+</div></section>
+
+<section id="coref"><h2 class="sec">8 · 中文指代承接演示 / Reference resolution demo</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>纯标准库的能力语义演示：把"它 / 其"在唯一候选时承接、多候选或零候选时拒绝，且比较数值只取自当前观察。适合教学与边界测试，<strong>是能力语义演示，不是生产实现</strong>。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p><code>zh_coref_demo.py</code>（单文件）。另有条件句示例 <code>zh_conditional_product_example.py</code>。位于 DeepSeek 共享研究目录，可直接运行。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>仅 Python 标准库。任意 CPU，无 GPU、无网络、无第三方包。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>python zh_coref_demo.py</code></p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>本轮实测三条规则全部输出正确：唯一候选承接为 True（球）、多候选与零候选均拒绝（ambiguous_antecedent / no_antecedent），数值来自当前观察。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p>命令行演示，打印判定原因与承接后文本；可作为库导入复用规则函数。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> 实跑通过。<span class="tag">research</span> 演示对象为通用示例词表，非生产词库；广泛自然语言与长程动作未验证；<strong>不是意图分类器</strong>。</p></div>
+</div></section>
+
+<section id="vision"><h2 class="sec">9 · 图像几何事实 / Visual geometry</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>从单张栅格图像（PNG）确定性地提取整数空间事实：点 / 线 / 坐标 / 距离 / 方向 / 轮廓 / 面积 / 对称 / 邻接 / 包含 / 平移旋转缩放 / 连续变化。适合"图像→可验证整数事实→受控计算"，<strong>不含大型视觉模型</strong>。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p><code>vision_geometry.py</code>（库模块，函数 <code>load_image</code>、<code>extract_geometry</code>、<code>spatial_signature</code>）。位于历史视觉培养目录，可直接导入使用。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>numpy + Pillow（PIL）；不依赖 OpenCV（本机 OpenCV 缺原生 .pyd，已验证不可用）。CPU，无 GPU、无网络。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p><code>from vision_geometry import load_image, extract_geometry</code><br><code>g = extract_geometry(load_image("frame.png"))</code> → <code>g["facts"]</code></p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>本轮用真实 ARC 场景 PNG（64×64）实跑：<strong>背景标签 4、4 个对象、54 条整数事实</strong>，签名含 area/cx/cy/row_span/col_span/fill_ratio，确定性可复算。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p><code>extract_geometry(img, prev_img=None, prefix="v")</code> 返回 <code>{background, objects, facts, changes}</code>；<code>spatial_signature(geom)</code> 返回颜色无关描述符，用于经历匹配。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">verified</span> 真实图像提取、离散精确、确定性。<span class="tag">research</span> 历史链是"图像→几何整数事实→Z3，P=0 不进动力学"；<strong>图像→9D P→连续观察</strong>见观象页。不是通用视觉识别。</p></div>
+</div></section>
+
+<section id="guanxiang"><h2 class="sec">10 · 观象观察通道 / Guanxiang observation</h2>
+<div class="grid">
+<div class="card"><h3>功能与适用场景</h3><div class="en">What &amp; when</div><p>把真实计算与真实感官（LLM 逐 token 隐藏态、真实图片空间分布、视频连续帧差、G1 身体感知）按既有八分体→V1 投影成 9D 扰动，送入动力学，观察真实变化是否进入。适合研究"空间事实进入原生动力学"的实验依据。</p></div>
+<div class="card"><h3>独立运行入口 / 资产</h3><div class="en">Entry &amp; asset</div><p>方法、证据数据与反事实报告公开（<a href="topics/11_guanxiang.html">观象研究页</a>）。<strong>源码不直接分发</strong>：其中含内部绝对路径与真实本地模型哈希，统一整理后由 DeepSeek 决定公开范围。</p></div>
+<div class="card"><h3>依赖与硬件</h3><div class="en">Deps &amp; hardware</div><p>连续隐藏态路径需 llama.cpp（<code>llama_cpp</code>）+ 本地 GGUF 模型；图像路径需 numpy + PIL；均需一个独立节点 <code>POST /task</code>。无 GPU 也可，模型推理 CPU 较慢。</p></div>
+<div class="card"><h3>最小示例</h3><div class="en">Minimal example</div><p>方法：逐 token <code>eval([t])</code> 后取 <code>get_embeddings_ith(0)</code> → 9D P → <code>POST /task</code>。图像：真实 PNG 帧差 <code>frame_diff_projection(prev, img)</code> → 9D P。详见研究页。</p></div>
+<div class="card"><h3>真实数据与复现</h3><div class="en">Data &amp; reproduction</div><p>反事实（同 checkpoint、同种子、仅 P 不同）：LLM <strong>13/13</strong> 步发散（末态 center 最大差 0.05145）、视频帧差 <strong>7/7</strong>（0.1214）、图片空间 <strong>8/8</strong>（0.0704），状态 SHA256 不同；8/8 任务被接受。</p></div>
+<div class="card"><h3>API / 调用</h3><div class="en">API</div><p>复用既有 <code>POST /task → ElasticA9.step(P)</code>，无需新增接口。反事实协议：固定 checkpoint + 逐步种子，仅替换 P 源。</p></div>
+<div class="card"><h3>已验证能力与限制</h3><div class="en">Verified / limits</div><p><span class="tag">research</span> 独立实例已验证、母体接入<strong>已定位但未执行</strong>；未观察到结构自主行为变化（last_action keep、depth 3）；<strong>不宣称理解、意识或通用视觉</strong>。图片空间分布 P 对 8 帧为同一模式（整体布局稳定），帧差 P 能区分变化位置——如实记录。</p></div>
+</div></section>
+
+<section><h2 class="sec">明确未开放 / Not open</h2>
+<div class="note">这些资产存在但在开放边界之外，<strong>不以概念替代实现，也不以展示冒充可用</strong>：</div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><h3>母系统 / V1 身份</h3><p><span class="tag">not open</span> 母体运行时、V1 私钥与身份签发资产不公开、不连接、不复制。独立节点的 DID 为新生成，不复制任何现有私钥。</p></div>
+<div class="card"><h3>检查点与轨迹原始数据</h3><p><span class="tag">not open</span> 母系统检查点、100k 轨迹原始文件不随包分发；公开的是 schema、统计与可复现方法。397B 历史隐藏态缓存经回查<strong>不存在</strong>，不复用、不重算。</p></div>
+<div class="card"><h3>云端与授权连接</h3><p><span class="tag">not open</span> 云端隧道、计算网关、私有端点均不公开；本地只读端点当前未部署。因陀罗网节点参与需单独授权，候选节点不计入 V1 授权。</p></div>
+<div class="card"><h3>B9 商业资产</h3><p><span class="tag">not open</span> A9 与 B9 的开放边界保持不变：B9 商业资产不在本平台开放范围。敏感审计中 STL 二进制里的 "b9" 字节为浮点顶点误报，非资产代号。</p></div>
+</div>
+</section>
+
+<section><h2 class="sec">Next · 运行完整系统</h2>
+<p class="sub">Want to run the whole system instead of one subsystem? See the system entry: node deployment, state save/restore, authorized connection and the A9/B9 boundary.</p>
+<div class="btns"><a class="btn primary" href="system.html">Run the whole system →</a><a class="btn" href="verify.html">Verify downloads →</a><a class="btn" href="llms.txt">Machine entry →</a></div>
+<p class="quote" style="margin-top:18px">Does intelligence really need a billion dollars? · Does intelligence really need a GPU? · No GPU required. GPU welcome. · Intelligence belongs to everyone.</p>
+</section>
+</div></main></body></html>

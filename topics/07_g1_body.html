@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 G1 Physical Body and Spatial Perception — A9</title><meta name="description" content="A9/SHAOHAO public research portal: verifiable dynamical system, ten research assets, two whitepapers.">
+<link rel="stylesheet" href="../css/style.css"></head><body><header><div class="wrap"><nav><span class="brand">A9 · SHAOHAO</span><a href="../index.html">Home</a><a href="../user-entry.html">For you</a><a href="../platform.html">Open Platform</a><a href="../system.html">Run System</a><a href="../library.html" style="color:var(--fg)">Research Library</a><a href="../whitepapers/cn.html">Whitepaper 中文</a><a href="../whitepapers/en.html">Whitepaper EN</a><a href="../workbench.html">Workbench</a><a href="../definitions.html">Numbers & Scope</a><a href="../verify.html">Verify</a><a href="https://github.com/quziheng9527-bot/SHAOHAO" rel="noopener">GitHub ↗</a></nav></div></header><main><div class="wrap"><section style="border-top:0"><p><a href="../library.html">← Research Library</a></p>
+<h1>G1 物理身体与空间感知</h1><p class="sub">G1 Physical Body and Spatial Perception</p><div class="md"><h1>07 G1 物理身体与空间感知</h1>
+<h1>G1 Physical Body and Spatial Perception</h1>
+<h2>中文</h2>
+<h3>实际发现</h3>
+<p>G1 模型资产（g1.xml 23,057 B）与 100k 连续 9D 轨迹（119,642,542 B，字段含 state_before/after、qpos/qvel、contact_force_sum、contacts）可只读复用。10k 轨迹两两距离用于 CPU/GPU 对照（max diff 4.45e-05）。</p>
+<h3>原始代码 / 日志 / 数据</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>实测数字与条件</h3>
+<p>100,000 行；9D 状态；轨迹 114 MiB；10k 子集 100M 距离项；CPU 1.974 s / GPU 0.0496 s。</p>
+<h3>独立复现</h3>
+<p>只读加载轨迹前 N 行；<code>hetero_bench.py --data &lt;trajectory&gt;</code>；不重跑 G1 控制实验。</p>
+<h3>可公开图表 / 演示</h3>
+<ul>
+<li><code>figures/hetero_bench.svg</code></li>
+</ul>
+<h3>已验证 / 未验证</h3>
+<ul>
+<li>已验证：G1 模型/轨迹存在与 schema；批量距离 CPU/GPU 同结果。</li>
+<li>未验证：真实机器人迁移；闭环控制；更大规模空间任务优势。</li>
+</ul>
+<h2>English</h2>
+<h3>What was found</h3>
+<p>G1 model assets (g1.xml 23,057 B) and a 100k continuous 9D trajectory (119,642,542 B; fields state_before/after, qpos/qvel, contact_force_sum, contacts) are reusable read-only. A 10k subset pairwise-distance task was used for CPU/GPU comparison (max diff 4.45e-05).</p>
+<h3>Code / logs / data</h3>
+<ul>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+<li><code>internal verification asset (not published)</code></li>
+</ul>
+<h3>Measurements and conditions</h3>
+<p>100,000 行；9D 状态；轨迹 114 MiB；10k 子集 100M 距离项；CPU 1.974 s / GPU 0.0496 s。</p>
+<h3>Reproduction</h3>
+<p>只读加载轨迹前 N 行；<code>hetero_bench.py --data &lt;trajectory&gt;</code>；不重跑 G1 控制实验。</p>
+<h3>Public figures / demos</h3>
+<ul>
+<li><code>figures/hetero_bench.svg</code></li>
+</ul>
+<h3>Verified / unverified</h3>
+<ul>
+<li>Verified: G1 模型/轨迹存在与 schema；批量距离 CPU/GPU 同结果。</li>
+<li>Unverified: 真实机器人迁移；闭环控制；更大规模空间任务优势。</li>
+</ul></div>
+<div class="note" style="margin-top:26px">Public-page note: internal absolute paths were replaced. The authoritative status and numbers are the ones in this page and the downloadable research ZIP; unverified items are not claims.</div>
+</section></div></main>
+<footer><div class="wrap">A9 / SHAOHAO · 屈登飞 · Research portal candidate. No private keys, no resident state, no raw G1 data.
+<br>Official repository: <a href="https://github.com/quziheng9527-bot/SHAOHAO">https://github.com/quziheng9527-bot/SHAOHAO</a> · Release: <a href="https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2">v1.1.2</a></div></footer></body></html>

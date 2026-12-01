@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quziheng9527-bot.github.io/SHAOHAO/sitemap.xml
