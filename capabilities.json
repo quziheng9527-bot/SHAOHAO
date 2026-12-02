@@ -4,8 +4,8 @@
     "name_zh": "少昊（A9）递归拓扑动力学系统",
     "name_en": "A9 — Dynamical System on Recursive Topologies",
     "kind": "dynamical_system",
-    "version": "1.1.2",
-    "release_date": "2026-12-01T00:00:00+08:00",
+    "version": "1.1.3",
+    "release_date": "2026-12-02T00:00:00+08:00",
     "not_a": [
       "large_language_model",
       "parameter_scaling_project",
@@ -14,7 +14,7 @@
   },
   "spec": {
     "id": "A9_AI_SPEC_v1.0.1",
-    "sha256": "DAE9E6B3E207BBD55341EBF993ED67AEE82EEC26E8364E7DAB876CE84DBED074",
+    "sha256": "29E26A5E81EAEE92F4DF3BE17C93EF837ED6029832ED666081A315282F9A72D5",
     "url": "https://quziheng9527-bot.github.io/SHAOHAO/ai_spec/A9_AI_SPEC_v1.0.md"
   },
   "capabilities": [
@@ -147,5 +147,10 @@
     "release": "https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2",
     "verification": "https://quziheng9527-bot.github.io/SHAOHAO/verify.html",
     "platform_bundle": "https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/A9_PUBLIC_PLATFORM_20261201.zip"
+  },
+  "release_layer": {
+    "version": "1.1.3",
+    "date": "2026-12-02",
+    "note": "Documentation/hash consistency release. v4 Indra bridge is not included; it remains local pending independent Work acceptance."
   }
 }

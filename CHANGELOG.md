@@ -1,3 +1,11 @@
+## v1.1.3 — 2026-12-02
+
+- Corrected the README claim that the read-only endpoint source is included in this repository.
+- Updated capabilities spec SHA256 to the actual `ai_spec/A9_AI_SPEC_v1.0.md` hash.
+- Added Linux/macOS source installation notes.
+- v4 Indra bridge is **not** included; it remains a local candidate pending independent Work acceptance.
+- Mail remains HOLD; no formal research emails were sent.
+
 # Changelog
 
 All notable changes to this repository are documented here.

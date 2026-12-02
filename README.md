@@ -14,7 +14,7 @@ runner still requires start-checkpoint and state assets that are deliberately no
 see “What does not run here”.
 
 A 9-node recursive-topology dynamical system with a fixed mathematical structure, a replaceable
-computation layer, and read-only verification endpoints. **Not a language model.** No GPU,
+computation layer. **Not a language model.** No GPU,
 external model, or API key is required to verify it.
 
 ## Start here
@@ -55,7 +55,7 @@ Download the Release ZIP, extract to a writable directory, run `启动少昊.bat
 The resident runner (`a9_resident_runner.py`) needs a start checkpoint and three state assets that
 are deliberately not published. Running the full residential loop therefore requires the internal
 engineering tree; this repository and the R151 portable node support verification, the independent
-node, and read-only endpoints only.
+node only.
 
 ## What this repository is not
 
@@ -87,3 +87,8 @@ AGENTS.md     instructions for coding agents
 
 Apache License 2.0 — see `LICENSE`. Third-party components and licenses are in `NOTICE`; the
 R151 portable package additionally ships `THIRD_PARTY_LICENSES_R151.txt` (CPython PSF / NumPy / Z3).
+
+
+## v1.1.3 release-layer note
+
+This is a documentation/hash-consistency release. The v4 Indra bridge is **not** included; it remains a local candidate pending independent Work acceptance. See `RELEASE_NOTES_v1.1.3.md` and `docs/LINUX_MACOS.md`.

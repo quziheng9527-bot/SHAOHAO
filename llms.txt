@@ -10,7 +10,7 @@ not listed and no placeholders are reserved for them.
 
 # Core documents
 
-- [AI operation spec](https://quziheng9527-bot.github.io/SHAOHAO/ai_spec/A9_AI_SPEC_v1.0.md): boundaries, public whitelist, deployment, six read-only endpoints, 18-item self-test. SHA256 `FA42E63004BE49A6…`
+- [AI operation spec](https://quziheng9527-bot.github.io/SHAOHAO/ai_spec/A9_AI_SPEC_v1.0.md): boundaries, public whitelist, deployment, six read-only endpoints, 18-item self-test. SHA256 `29E26A5E81EAEE92…`
 - [Unified product statement (zh)](https://quziheng9527-bot.github.io/SHAOHAO/zh/product): structure, verified engineering capabilities, public boundaries
 - [Unified product statement (en)](https://quziheng9527-bot.github.io/SHAOHAO/en/product): same content, English
 - [Mathematical structure](https://quziheng9527-bot.github.io/SHAOHAO/math): 9-node topology, W/M spectra, invariant Q, contraction bound — with the domain in which each holds
@@ -43,3 +43,10 @@ not listed and no placeholders are reserved for them.
 # Optional
 
 - [Engineering record policy](https://quziheng9527-bot.github.io/SHAOHAO/policy/records): how results, versions, and negative outcomes are recorded rather than overwritten
+
+
+## Release-layer status (v1.1.3)
+
+- Source for the read-only HTTP endpoint is not in this tree; endpoint claims are not runnable from the repository alone.
+- The v4 Indra bridge is not published; it awaits independent Work acceptance.
+- Linux/macOS source installation: see `docs/LINUX_MACOS.md`.
