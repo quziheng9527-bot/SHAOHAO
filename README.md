@@ -1,5 +1,7 @@
 # A9 — Dynamical System on Recursive Topologies
 
+**Latest public release: v1.1.4** — https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.4
+
 
 
 作者：屈登飞
