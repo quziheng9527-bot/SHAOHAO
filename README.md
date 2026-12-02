@@ -1,94 +1,181 @@
 # A9 — Dynamical System on Recursive Topologies
 
+
+
 作者：屈登飞
+
+
 
 Exact spatial reasoning, integer constraints, geometry, and verifiable computation.
 
+
+
 **R151 v1.1.2 — public research release.**  
+
 Portal: https://quziheng9527-bot.github.io/SHAOHAO/  
+
 Release: https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.2
 
-This repository ships the verification package, the ten self-checking cases, the read-only
-endpoint source, and links to the independently runnable R151 Windows x64 node. The resident
+
+
+This repository ships the verification package, the ten self-checking cases, and links to the independently runnable R151 Windows x64 node. The resident
+
 runner still requires start-checkpoint and state assets that are deliberately not published;
+
 see “What does not run here”.
 
+
+
 A 9-node recursive-topology dynamical system with a fixed mathematical structure, a replaceable
+
 computation layer. **Not a language model.** No GPU,
+
 external model, or API key is required to verify it.
+
+
 
 ## Start here
 
+
+
 | Need | Entry |
+
 |---|---|
+
 | Human overview | https://quziheng9527-bot.github.io/SHAOHAO/user-entry.html |
+
 | Full system / three permission layers | https://quziheng9527-bot.github.io/SHAOHAO/system.html |
+
 | Ten research assets | https://quziheng9527-bot.github.io/SHAOHAO/library.html |
+
 | Bilingual whitepapers | https://quziheng9527-bot.github.io/SHAOHAO/whitepapers/cn.html · `/whitepapers/en.html` |
+
 | Download + SHA256 | https://quziheng9527-bot.github.io/SHAOHAO/verify.html |
+
 | R151 portable node | https://github.com/quziheng9527-bot/SHAOHAO/releases/download/v1.1.2/SHAOHAO-Lite-Win64-portable-R151-20261201.zip |
+
 | AI agents | `llms.txt` → `capabilities.json` → `AGENTS.md` → `ai_spec/A9_AI_SPEC_v1.0.md` → `docs/EXTERNAL_AI_ONBOARDING.md` |
+
+
 
 ## What is verifiable right now
 
+
+
 ```bash
+
 python repro/cases/verify.py     # expect: {"passed": 10, "total": 10}
+
 ```
 
+
+
 Cases cover spectrum/contraction, moments, four-state verdicts, directed-spectrum boundary,
+
 finite-time consensus, cosine rank-2, quantized phase, feedback checks, vanishing counts, and
+
 the vanishing predicate. Every case emits JSON with a `pass` field and its own boundary note.
+
 `repro/CAPABILITIES.yaml` carries the per-claim limit.
+
+
 
 ## R151 standalone node
 
+
+
 Download the Release ZIP, extract to a writable directory, run `启动少昊.bat` (or
+
 `runtime\python.exe -B -X utf8 core\a9_launch.py`). Tested commands:
 
+
+
 - `:run 2000` — 81 nodes/depth 3 → 9 nodes/depth 2; measured 247.7 steps/s in the clean run;
+
 - `:calc x*x+y*y==65, x+y==11, x>y` — `sat`, `x=7`, `y=4`;
+
 - `:save` / `:restore` — checkpoint 36,392 B; restored step 2000, 9 nodes, depth 2;
+
 - offline core: no registration, no network, no remote computation, no mother data/key.
+
+
 
 ## What does not run here
 
+
+
 The resident runner (`a9_resident_runner.py`) needs a start checkpoint and three state assets that
+
 are deliberately not published. Running the full residential loop therefore requires the internal
+
 engineering tree; this repository and the R151 portable node support verification, the independent
+
 node only.
+
+
 
 ## What this repository is not
 
+
+
 - Not a faster solver. Proof search is done by Z3; A9 adds verdict classification and refusal semantics.
+
 - Not a general reasoning engine. The service entry refuses externally injected facts.
+
 - Not a claim of AGI, consciousness, or autonomy.
+
 - Not a replacement for independent replication or acceptance testing.
+
+
 
 ## Structure
 
+
+
 ```text
+
 ai_spec/      machine-readable operation spec (with SHA256)
+
 docs/         onboarding and platform notes
+
 en/, zh/      unified product statements
+
 philosophy/   background only; not proof of capability
+
 repro/        ten self-checking cases + capability manifest
+
 AGENTS.md     instructions for coding agents
+
 ```
+
+
 
 ## Status
 
+
+
 - Tagged public release: **v1.1.2** (2026-12-01).
+
 - R151 core SHA256: `d7bea02090e9c6b3f284797f618da58d40f9d83c00a16bd2032254b620a01772`.
+
 - Clean-run results: 10/10 repro cases; R151 run/calc/save/restore passed.
+
 - Known limits: ARC score 0/7; 27-cell spatial scale has no external advantage; long-run numbers
+
   are snapshots, not intelligence growth; G1/ARC raw data and mother state are not public.
+
+
 
 ## License
 
+
+
 Apache License 2.0 — see `LICENSE`. Third-party components and licenses are in `NOTICE`; the
+
 R151 portable package additionally ships `THIRD_PARTY_LICENSES_R151.txt` (CPython PSF / NumPy / Z3).
 
 
-## v1.1.3 release-layer note
 
-This is a documentation/hash-consistency release. The v4 Indra bridge is **not** included; it remains a local candidate pending independent Work acceptance. See `RELEASE_NOTES_v1.1.3.md` and `docs/LINUX_MACOS.md`.
+## v1.1.4 release-layer note
+
+This release corrects the source/asset layout: the read-only HTTP endpoint source is **not** included in this tree. The latest Release attaches the public platform, research package, portal, portable node and checksums, with a single asset guide. v4 Indra bridge remains local pending independent Work acceptance.

@@ -1,13 +1,16 @@
-# Linux / macOS source installation
+# Linux / macOS source installation and Release assets
 
-This repository is source-first. The Windows x64 portable node is a separate Release asset.
+## 1. Download source
 
-## Requirements
+```bash
+git clone https://github.com/quziheng9527-bot/SHAOHAO.git
+cd SHAOHAO
+```
 
-- Python 3.12
-- `numpy`, `PyJWT`, `cryptography`, `z3-solver` (for the ten cases), `psutil` (for node demos)
+Or download the auto-generated source archive from the latest Release:
+`https://github.com/quziheng9527-bot/SHAOHAO/archive/refs/tags/v1.1.4.tar.gz`
 
-## Run the ten cases
+## 2. Run the ten cases (source repo)
 
 ```bash
 python -m venv .venv
@@ -16,26 +19,44 @@ pip install numpy pyjwt cryptography z3-solver
 python repro/cases/verify.py
 ```
 
-Expected: `passed == total` (10/10).
+Expected: `passed == total` (10/10). The source repo does **not** include the read-only HTTP endpoint source.
 
-## Run the minimal node
+## 3. Run the minimal node (Release asset)
+
+The node is distributed in `A9_PUBLIC_PLATFORM_20261201.zip`, not in the source repo.
 
 ```bash
+# download A9_PUBLIC_PLATFORM_20261201.zip from the latest Release
+unzip A9_PUBLIC_PLATFORM_20261201.zip -d a9-platform
+cd a9-platform/A9_PUBLIC_PLATFORM
+# actual path layout may be 03_node/; use:
+ls
+cd 03_node
 python -m venv .venv
 . .venv/bin/activate
 pip install numpy pyjwt cryptography
-python 03_node/minimal_node.py --port 18738 --state /tmp/a9-node
+python minimal_node.py --port 18738 --state /tmp/a9-node
 ```
 
-The node binds `127.0.0.1` only. On macOS/Linux use a temp path for `--state`; do not use a
-production/private path.
+The node binds `127.0.0.1` only. On macOS/Linux use a temp path for `--state`.
 
-## Not included
+## 4. Run the MCP client
 
-- Read-only HTTP endpoint source (`a9_viz_data.py`) is not in this repository.
-- The v4 Indra bridge is not released; it awaits independent Work acceptance.
-- Resident start-checkpoint/state assets are not published.
+Download `a9_mcp_readonly-1.0.0-py3-none-any.whl` from the latest Release:
 
-## Limits
+```bash
+pip install ./a9_mcp_readonly-1.0.0-py3-none-any.whl
+A9_ENDPOINT=http://127.0.0.1:8791 a9-mcp-readonly
+```
+
+The wheel does not include the A9 runtime or endpoint source.
+
+## 5. Not included
+
+- `a9_viz_data.py` / read-only HTTP endpoint source
+- v4 Indra bridge (local candidate; pending independent Work acceptance)
+- resident start-checkpoint/state assets, credentials, private data
+
+## 6. Limits
 
 `repro/cases/verify.py` verifies the ten mathematical cases, not the full nonlinear dynamics.
