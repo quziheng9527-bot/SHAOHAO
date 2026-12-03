@@ -343,5 +343,45 @@
         "status": "需账号且遵守反垃圾规则；未注册未发帖"
       }
     ]
+  },
+  "developer_entry_publish": {
+    "published_at": "2026-12-03T19:07+08:00",
+    "note": "九节点成果从研究分支推进到面向开发者的公开入口；单机回环条件在所有入口明确标注。",
+    "targets": {
+      "github_home_readme": "main/README.md commit 6f33878dff4f — 新增 Measured parallel throughput 小节（CPU/低内存/8.71x/可复现/回环边界）",
+      "public_capability_main": "main/capabilities.json commit 403896917089 — 新增 RES-20261203-01（7 条能力）",
+      "public_capability_pages": "gh-pages/capabilities.json commit a1dd6a6d3aca — 同步新增（保留其自身差异）",
+      "pages_home": "gh-pages/index.html commit 5d32d69b576f — hero 区加入 8.71x 与 single-machine loopback 条件",
+      "first_use_path": "README Start here 表 + user-entry.html 六类入口 + verify.html SHA256 + R151 portable（无需 Python/安装/联网）；本次未改结构，仅强化性能与证据入口"
+    },
+    "honest_positioning": "突出 CPU-only / ~45MB per process / 8.71x loopback / 可复现证据；明确非跨机公网、autonomous=false、每任务 1 step 含 HTTP 开销，不夸大。",
+    "pages_cache_note": "发布后即时 Pages CDN 仍返回旧字节数（API 权威 JSON 已确认落盘），属已知缓存滞后，不反复轮询。"
+  },
+  "reach_observation_1905": {
+    "observed_at": "2026-12-03T19:05+08:00",
+    "note": "单次只读观测，未刷量。14 天滚动窗口，数值随窗口滑动变化。",
+    "github_traffic_14d": {
+      "views": 72,
+      "view_uniques": 8,
+      "clones": 135,
+      "clone_uniques": 66
+    },
+    "release_asset_downloads": {
+      "a9-mcp-readonly-1.0.0.mcpb": 12,
+      "a9_mcp_readonly-1.0.0-py3-none-any.whl": 5,
+      "A9_PUBLIC_PLATFORM_20261201.zip": 4,
+      "A9_PUBLIC_RESEARCH_20261201.zip": 2,
+      "RELEASE_NOTES_v1.1.4.md": 5,
+      "SHA256SUMS_v1.1.4.txt": 1,
+      "THIRD_PARTY_LICENSES_R151.txt": 2,
+      "whitepaper_cn.html": 3,
+      "whitepaper_cn.pdf": 3,
+      "whitepaper_en.html": 3,
+      "whitepaper_en.pdf": 4
+    },
+    "mcpb_downloads": 12,
+    "github_issues_all_states": 0,
+    "external_discussion_or_feedback": "Issues 0；未发现新的外部讨论或真实任务提交（如实记录，不伪造）",
+    "growth_vs_previous": "MCPB 下载 10→12；clones 72→135；views 56→72（窗口滚动）"
   }
 }
