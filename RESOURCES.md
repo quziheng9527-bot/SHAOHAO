@@ -97,6 +97,24 @@
 | BOINC（见 A 节） | https://boinc.berkeley.edu/projects.php | 客户端 attach 项目 | 贡献主机 | 免费 LGPL-3.0 | 项目 authenticator |
 | Google Compute MCP（Registry 条目） | `com.googleapis.compute/mcp` v1.0.0，https://registry.modelcontextprotocol.io/v0.1/servers/com.googleapis.compute%2Fmcp/versions/latest | 基础设施管理类 MCP 工具，供 agent 调用 | 需 Google Cloud 项目与凭证 | 云资源按量计费（GCP 标准价） | **需 GCP OAuth/服务账号授权**；涉及真实云资源与费用，本轮仅登记不调用 |
 
+## E. 天文观测 / 行星地形 / 空间科学 / 公开科研计算任务（2026-12-03 匿名实测）
+
+匿名 HTTPX 只读取真实数据与状态；均为公开入口登记，未注册/未安装/未付费/未写端点。
+
+| 方向 | 真实端点 | 实测 | 接口 / 调用 | 条件与费用 | 授权 |
+|---|---|---|---|---|---|
+| 天文观测 · 系外行星 | NASA Exoplanet Archive TAP `https://exoplanetarchive.ipac.caltech.edu/TAP/sync` | 200 JSON，真实记录如 Kepler-180 c / HAT-P-38 b | ADQL `?query=select ... from ps&format=json` | 免费；遵守档案条款 | 无，匿名只读 |
+| 天文观测 · 天体标识符 | CDS SIMBAD `https://simbad.cds.unistra.fr/simbad/sim-id` | 本机 ReadTimeout（未拿到数据，如实记录） | `?Ident=Sirius&output.format=JSON` | 免费 | 无；本机路径问题非资源不可用 |
+| 行星地形 · 命名/特征 | USGS Gazetteer `https://planetarynames.wr.usgs.gov/Page/Planets` | 200 HTML 112KB（权威入口） | 页面查询取地形特征；旧 `featureapi/search` 已 404 | 免费 | 无 |
+| 行星地形 · 原始产品 | NASA PDS Search `https://pds.nasa.gov/api/search/1/products` | 在线，`q` 参数需按其 DSL 构造（本轮 400） | `/products?q=<DSL>` 取行星数据产品 | 免费 | 无；本轮未深挖、未绕过 |
+| 行星地形 · 火星 | NASA Mars Trek `https://trek.nasa.gov/mars/api/` | 本机代理 502（如实记录） | 地形/高程/影像 API | 免费 | 无；本机网络差异 |
+| 空间科学 · 太阳耀斑 | NOAA SWPC `https://services.swpc.noaa.gov/json/goes/primary/xray-flares-7-day.json` | 200 JSON 16321 B，真实 2026-11-26 B2.5 等耀斑记录 | GET 直接取时间序列；同域还有太阳风/磁场产品 | 免费公开 | 无，匿名只读 |
+| 空间科学 · DONKI | api.nasa.gov DONKI/FLR | 404（该路由已迁移，已用 NOAA 替代） | `?startDate=&endDate=&api_key=DEMO_KEY` | 免费 | DEMO_KEY；路由变更 |
+| 科研任务 · 分布式计算 | BOINC `https://boinc.berkeley.edu/projects.php` | 200 HTML 53913 B（真实项目清单，见 A 节） | 选项目→客户端 attach | 免费（贡献算力） | attach 需 authenticator；本轮未 attach |
+| 科研任务 · 公民科学 | Zooniverse `https://panoptes.zooniverse.org/api/projects` | 404（该 API 路径已不存在） | 以官网现行入口为准 | 免费 | 未找到有效公开 API，如实记录 |
+
+**优先真实数据与待解决问题**：天文=系外行星 TAP 表可直接 SELECT 真实观测字段；空间科学=NOAA SWPC 实时太阳/空间天气序列可直接进计算；行星地形=USGS 命名 + PDS 产品（需按 q DSL）；科研任务=BOINC 目录列出可 attach 的真实科学计算项目。付费/写授权（PDS 深查、NASA API key、attach BOINC）须先经用户显式授权。
+
 ## 边界与未发生事项（严格区分）
 
 - **已发生**：HTTPX/GitHub Search/Registry 三类 API 实测；上表地址与状态码为本轮真实结果；`RESOURCES.md` 本文件更新。
