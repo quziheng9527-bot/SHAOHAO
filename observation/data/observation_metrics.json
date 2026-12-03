@@ -9,12 +9,16 @@
     "roundtrip_ok": true
   },
   "same_address_numeric_error": {
-    "mean_abs": 1.68e-7,
-    "max_abs": 9.54e-7,
+    "mean_abs": 1.68e-07,
+    "max_abs": 9.54e-07,
     "norm_equal": true,
     "models": {
-      "llama": {"max_abs": 9.54e-7},
-      "qwen": {"max_abs": 2.03e-6}
+      "llama": {
+        "max_abs": 9.54e-07
+      },
+      "qwen": {
+        "max_abs": 2.03e-06
+      }
     }
   },
   "min_loop_readout": {
@@ -23,21 +27,50 @@
     "delta_l2": 0.0744
   },
   "continuous_observation_20_rounds": {
-    "fixed_input_probe_delta_l2": [0.1038, 0.0727, 0.0649, 0.0656],
-    "probe_capture_points": [0, 7, 15, 19],
-    "readout_hit_main": [0.792, 0.785],
-    "readout_hit_control": [0.790, 0.763],
+    "fixed_input_probe_delta_l2": [
+      0.1038,
+      0.0727,
+      0.0649,
+      0.0656
+    ],
+    "probe_capture_points": [
+      0,
+      7,
+      15,
+      19
+    ],
+    "readout_hit_main": [
+      0.792,
+      0.785
+    ],
+    "readout_hit_control": [
+      0.79,
+      0.763
+    ],
     "zero_input_hold_steps": 12,
     "zero_input_top1_stable": "12/12"
   },
   "error_separation": {
-    "numeric_floor": 1.68e-7,
+    "numeric_floor": 1.68e-07,
     "dynamics_change": 0.0744,
     "readout_divergence": 0.731,
     "all_are_loss": false
   },
   "natural_run": {
-    "hidden_shape_options": [[14, 2048], [15, 2048], [16, 2048]],
+    "hidden_shape_options": [
+      [
+        14,
+        2048
+      ],
+      [
+        15,
+        2048
+      ],
+      [
+        16,
+        2048
+      ]
+    ],
     "external_tensor_enters_P": false,
     "bound_to_729": false,
     "state_reset": false,
@@ -51,10 +84,69 @@
     "tunnel_disconnect_root_cause": "local tunnel disconnected, remote process healthy",
     "tunnel_restored_via": "existing cloud tunnel (read-only)",
     "compute_task": "x*x+y*y==65, x+y==11, x>y",
-    "compute_result": {"x": 7, "y": 4},
-    "manual_check": {"x2_plus_y2": 65, "x_plus_y": 11, "x_gt_y": true},
+    "compute_result": {
+      "x": 7,
+      "y": 4
+    },
+    "manual_check": {
+      "x2_plus_y2": 65,
+      "x_plus_y": 11,
+      "x_gt_y": true
+    },
     "identity_attested": false,
     "fission_authorized": false,
     "public_opening": false
+  },
+  "external_reach": {
+    "measured_at": "2026-12-03T16:49+08:00",
+    "note": "匿名可达性与授权统计均为本轮真实测量；不含 PID/token/邮件/私有路径。",
+    "discovery_anonymous_http": {
+      "registry_search": 200,
+      "registry_versions_latest": 200,
+      "github_release_v1_1_4": 200,
+      "raw_llms_txt": 200,
+      "registry_entry": "io.github.quziheng9527-bot/a9-mcp-readonly",
+      "registry_version": "1.0.0",
+      "registry_status": "active (listed in public /v0.1/servers search)"
+    },
+    "github_traffic_14d": {
+      "views": {
+        "count": 56,
+        "uniques": 1
+      },
+      "clones": {
+        "count": 72,
+        "uniques": 35
+      }
+    },
+    "release_asset_downloads_v1_1_4": {
+      "a9-mcp-readonly-1.0.0.mcpb": 10,
+      "a9_mcp_readonly-1.0.0-py3-none-any.whl": 5,
+      "A9_PUBLIC_PLATFORM_20261201.zip": 4,
+      "A9_PUBLIC_RESEARCH_20261201.zip": 2,
+      "SHAOHAO-Lite-Win64-portable-R151-20261201.zip_v1_1_2": 24
+    },
+    "mcpb_integrity": {
+      "action": "real download from public release then sha256",
+      "bytes": 4470,
+      "sha256": "155779604598d90c999602a350e0ba3c90c2c3c85fcf8a5e2491b6ead44dbe70",
+      "matches_install_mcp": true
+    },
+    "real_external_tasks": {
+      "github_issues_all_states": 0,
+      "task_inbox_files": 0,
+      "external_compute_calls": 0,
+      "statement": "no real external task submitted or called in this session; not fabricated"
+    },
+    "authorized_node_join": {
+      "new_nodes_added": 0,
+      "authorized_nodes": 2,
+      "candidate_nodes": 2,
+      "note": "unchanged from prior verification; no new authorization"
+    },
+    "real_blockers": {
+      "cloud_tunnel_18081": "SSH session not active (needs A9_SSH_PASS; unset here)",
+      "local_compute_18801": "unauthorized without auth token; not bypassed"
+    }
   }
 }
