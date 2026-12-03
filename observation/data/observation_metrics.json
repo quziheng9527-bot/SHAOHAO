@@ -383,5 +383,40 @@
     "github_issues_all_states": 0,
     "external_discussion_or_feedback": "Issues 0；未发现新的外部讨论或真实任务提交（如实记录，不伪造）",
     "growth_vs_previous": "MCPB 下载 10→12；clones 72→135；views 56→72（窗口滚动）"
+  },
+  "external_node_preparation_batch1": {
+    "recorded_at": "2026-12-03T20:18+08:00",
+    "scope": "资源准备 ONLY，非部署。首批上限 9，不自动扩容，完成准备即停止等待整体验收。",
+    "volunteer_signals": "GitHub Issues=0、Discussions=410 Gone → 无真实外部报名或明确授权申请；未伪造授权节点。",
+    "resource_pool": {
+      "public_reachable": [
+        "chameleon 200",
+        "foldingathome 200",
+        "boinc 200"
+      ],
+      "blocked_local": [
+        "osg_access 本机代理502（如实记录）"
+      ],
+      "classification": "均为 public_resource_not_node；未联系所有者、未部署、未注入任务"
+    },
+    "reserved_slots": {
+      "count": 9,
+      "all_authorized": false,
+      "all_deployed": false,
+      "did": "未生成；部署时由所有者环境独立生成，不复制私钥",
+      "state": "每节点独立 state/identity/experience，不强制归一化",
+      "ready_gate": [
+        "owner_explicit_authorization",
+        "complete_instance_migration_acceptance",
+        "fission_gate_or_equivalent_authorization"
+      ]
+    },
+    "authorization_gates_unchanged": {
+      "fission": "authorization_enabled=false; envelope enabled=false/max_instances=0/platforms=[]",
+      "scheduler": "all platforms queued: not authorized by founder"
+    },
+    "deployment_allowed": false,
+    "evidence": "_STAGING/A9_EXTERNAL_NODE_PREP_20261203/external_node_prep.json；脚本 prep_external_nodes.py；复用 A9_NINE_NODE_MIGRATION_READINESS_20261203.md",
+    "boundary": "未改 V1/动力学、未生成 DID、未部署、未扫描/接管设备、未触发 fission、未加节点、未联系所有者。"
   }
 }
