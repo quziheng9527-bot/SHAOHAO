@@ -140,6 +140,39 @@
         "note": "This entry documents execution of existing capabilities, not a new kernel capability. Not a release self-test."
       },
       "boundary": "Mother system / V1 identity / checkpoints / private endpoints / B9 commercial assets are NOT open. MCP live tool calls and Studio launch are explicitly NOT verified this session. Guanxiang source is not distributed. No public write endpoint, no API key, no email. Publication by DeepSeek."
+    },
+    {
+      "id": "RES-20261203-01",
+      "name_zh": "九单元并发计算实测（单机回环）",
+      "name_en": "Measured 9-unit concurrent computation (single-machine loopback)",
+      "status": "research",
+      "evidence_level": "L3",
+      "summary": "Nine independent CPU units with separate state/DID, loopback ports only; 27 sequential vs 27 concurrent native 9D step tasks, both 27/27 HTTP 200. Contains CPU-only, low-memory and reproducible-throughput numbers with explicit loopback boundary.",
+      "verified_numbers": {
+        "nodes": 9,
+        "sequential": {
+          "tasks": 27,
+          "wall_s": 4.167,
+          "tasks_per_s": 6.48,
+          "ok": 27
+        },
+        "concurrent": {
+          "tasks": 27,
+          "wall_s": 0.478,
+          "tasks_per_s": 56.45,
+          "ok": 27
+        },
+        "speedup": "8.71x",
+        "rss_total_mb": 404.9,
+        "rss_per_process_mb": "~45",
+        "z3_heterogeneous": "sat x=7,y=3 in 0.279s"
+      },
+      "verify": {
+        "evidence": "research/observation-20261203/observation/data/observation_metrics.json -> nine_node_concurrency_measurement",
+        "raw": "_STAGING/A9_NINE_NODE_VALIDATION_20261203/throughput_result.json + z3_result.json + processes.json",
+        "expect": "54/54 HTTP 200, speedup 8.71x, ports 19301-19309 closed after run"
+      },
+      "boundary": "Single-machine loopback only; NOT multi-host/public-network. One native step per task, wall includes background loop and HTTP/JSON overhead; depth auto-adjusts. origin=engineering_validation, autonomous=false. Not a long-run steady-state throughput claim."
     }
   ],
   "links": {
