@@ -1,0 +1,60 @@
+{
+  "dataset": "sanitized observation metrics",
+  "version": "2026-12-03",
+  "note": "所有数值来自已结案实验的真实测量；路径、PID、token、邮件地址、远端 checkpoint 已移除；不含原始 hidden 张量与私有状态。",
+  "lossless_addressing": {
+    "address_tree": "(r,c) <-> (leaf,rl,cl), each level 0..80",
+    "leaf_count": 81,
+    "unique_addresses": 531441,
+    "roundtrip_ok": true
+  },
+  "same_address_numeric_error": {
+    "mean_abs": 1.68e-7,
+    "max_abs": 9.54e-7,
+    "norm_equal": true,
+    "models": {
+      "llama": {"max_abs": 9.54e-7},
+      "qwen": {"max_abs": 2.03e-6}
+    }
+  },
+  "min_loop_readout": {
+    "top1_overlap_raw": 0.731,
+    "top1_overlap_cos": 0.654,
+    "delta_l2": 0.0744
+  },
+  "continuous_observation_20_rounds": {
+    "fixed_input_probe_delta_l2": [0.1038, 0.0727, 0.0649, 0.0656],
+    "probe_capture_points": [0, 7, 15, 19],
+    "readout_hit_main": [0.792, 0.785],
+    "readout_hit_control": [0.790, 0.763],
+    "zero_input_hold_steps": 12,
+    "zero_input_top1_stable": "12/12"
+  },
+  "error_separation": {
+    "numeric_floor": 1.68e-7,
+    "dynamics_change": 0.0744,
+    "readout_divergence": 0.731,
+    "all_are_loss": false
+  },
+  "natural_run": {
+    "hidden_shape_options": [[14, 2048], [15, 2048], [16, 2048]],
+    "external_tensor_enters_P": false,
+    "bound_to_729": false,
+    "state_reset": false,
+    "ledger_rows_at_report": 612,
+    "ledger_rows_latest_check": 758,
+    "process_alive": true
+  },
+  "cloud_subsystem": {
+    "resident_running": true,
+    "resident_step_growing": true,
+    "tunnel_disconnect_root_cause": "local tunnel disconnected, remote process healthy",
+    "tunnel_restored_via": "existing cloud tunnel (read-only)",
+    "compute_task": "x*x+y*y==65, x+y==11, x>y",
+    "compute_result": {"x": 7, "y": 4},
+    "manual_check": {"x2_plus_y2": 65, "x_plus_y": 11, "x_gt_y": true},
+    "identity_attested": false,
+    "fission_authorized": false,
+    "public_opening": false
+  }
+}

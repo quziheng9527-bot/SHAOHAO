@@ -1,0 +1,47 @@
+{
+  "manifest_type": "public_file_list",
+  "generated_at": "2026-12-03T11:58:33+08:00",
+  "generated_by": "Work (independent observation)",
+  "remote_repository": "quziheng9527-bot/SHAOHAO",
+  "base_commit": "0f3f885c4e83653c79567a16332c716abc1f3552",
+  "base_branch": "main (v1.1.4 formal assets)",
+  "published_branch": "research/observation-20261203",
+  "authorization_channel": "git credential fill for github.com (same channel as v1.1.4 publish script)",
+  "integrity": {
+    "base_tree_blob_count": 53,
+    "added_paths": 7,
+    "base_files_modified": 0,
+    "v1_1_4_tag": "a51bfb767e6a7933c400aab244130ac21e7d8e65",
+    "v1_1_4_release_assets": 10,
+    "formal_assets_preserved": true
+  },
+  "public_files": [
+    {"path": "PUBLIC_FILE_LIST_20261203.json", "category": "manifest"},
+    {"path": "observation/OBSERVATION_zh.md", "category": "doc"},
+    {"path": "observation/OBSERVATION_en.md", "category": "doc"},
+    {"path": "observation/LLMS.txt", "category": "ai_entry"},
+    {"path": "observation/data/observation_metrics.json", "category": "data"},
+    {"path": "observation/repro/reproduce_729_address.py", "category": "code"},
+    {"path": "observation/PUBLIC_FILE_LIST.md", "category": "manifest"}
+  ],
+  "excluded_from_public": [
+    "本地绝对路径、进程 PID、token/凭据、heartbeat 断连日志",
+    "云端 resident checkpoint SHA 与远端运行路径",
+    "邮件收件人地址与 message_id",
+    "未授权 candidate 端点与身份字段",
+    "原始 hidden 张量与私有状态"
+  ],
+  "github_sync": {
+    "forced_push": false,
+    "main_overwritten": false,
+    "v1_1_4_assets_touched": false,
+    "pushed": true
+  },
+  "boundary": {
+    "no_force_push": true,
+    "no_new_public_network_opening": true,
+    "no_overwrite_existing_assets": true,
+    "no_v1_or_mother_modification": true,
+    "research_branch_isolated": true
+  }
+}

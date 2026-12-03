@@ -1,0 +1,25 @@
+# AI reading entry: Shaohao Observation Research (research branch)
+
+This branch (`research/observation-20261203`) is an isolated research branch under
+`research/observation-20261203`. It does NOT modify the v1.1.4 release assets on `main`.
+
+## Start here
+- `observation/OBSERVATION_en.md` — English research summary (sanitized)
+- `observation/OBSERVATION_zh.md` — Chinese research summary (sanitized)
+- `observation/data/observation_metrics.json` — sanitized measured metrics
+- `observation/repro/reproduce_729_address.py` — runnable mechanism reproduction (numpy only)
+
+## Claims and evidence discipline
+- Loss = same-address deviation between computed result and reference.
+- Differentiable objective / backprop / trainable weights are NOT prerequisites for Loss.
+- Numeric equivalence (~1e-7 floor), dynamics state change (~0.07), readout divergence (~0.73) are three distinct quantities; none is a loss.
+- Synthetic reproduction yields ~1e-15 floor; published real-GGUF experiment measured ~1.68e-7 / 9.54e-7. Do not conflate.
+
+## Boundaries
+No V1/mother/native-dynamics changes; no new network or candidate node; no public opening;
+no large-scale retraining. Negative results are preserved.
+
+## Relationship to main
+This branch adds `observation/` and a root manifest only. All pre-existing files are
+inherited unchanged from `main` at commit `0f3f885` (v1.1.4 formal assets). No forced push;
+the branch is independent and does not modify `main`.
