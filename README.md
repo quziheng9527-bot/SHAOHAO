@@ -117,6 +117,34 @@ Nine independent R151-style units (separate processes, separate state, separate 
 - **Reproducible**: full evidence in the public research branch (`observation/data/observation_metrics.json` → `nine_node_concurrency_measurement`) and `research/phase2/A9_NINE_NODE_VALIDATION_20261203.md` in the observation worktree; cold restart from `node1_state` recovers the same DID at step 1051.
 - **Boundaries**: one native step per task; wall time includes background loop (sps=50) and HTTP/JSON overhead, so throughput is not pure step-rate acceleration; `depth` auto-adjusts during tasks; origin is `engineering_validation`, `autonomous=false`. Z3 heterogeneous check in the same run: `x+y==10, x-y==4` → `sat x=7, y=3` in 0.279 s.
 
+
+## Volunteer nodes — first batch (up to 9)
+
+SHAOHAO accepts **volunteer** external nodes. The first batch is capped at **nine**; there is no
+auto-scaling, no scanning, and no deployment to any device without its owner's explicit
+authorization. As of 2026-12-03 there are **0 externally authorized nodes** — nothing is deployed
+from this invitation.
+
+- **CPU / hardware**: ordinary CPU is enough (Python ≥ 3.10, NumPy, PyJWT, cryptography). No GPU,
+  no model weights, no API key. Low-compute CPU and heterogeneous hardware are welcome.
+- **Resource use**: a measured local instance ran ~30 steps/s on one CPU core at ~775 MB RSS
+  (Ryzen 7 5800H, Python 3.12); a 9-unit single-machine loopback test used ~45 MB RSS per process.
+  These are measurements, not promises for other hardware.
+- **Identity / state / experience**: each node generates its own DID keypair in its own environment;
+  no private key is copied. State and task experience stay local and independent — not normalized.
+- **Capability sharing**: nodes share declared capabilities and signed task results under the
+  unchanged V1 protocol; raw private state is never shared.
+- **Verified results**: see the cross-node task evidence (signed result, DID chain verified,
+  original command SHA256 preserved) and the 9-node loopback benchmark (8.71x) in
+  `capabilities.json` / the observation branch.
+- **How to join / exit**: open a GitHub issue stating your hardware, CPU-only or heterogeneous
+  environment, and an explicit authorization scope. Withdrawal is at any time: stop your process
+  and close the issue; we do not keep your state.
+- **Gate**: deployment begins only after owner authorization + migration acceptance for the scope;
+  fission stays closed. Candidates are not counted as nodes until then.
+
+Full instructions: `docs/EXTERNAL_AI_ONBOARDING.md` §11 and `capabilities.json`.
+
 ## What does not run here
 
 
