@@ -418,5 +418,31 @@
     "deployment_allowed": false,
     "evidence": "_STAGING/A9_EXTERNAL_NODE_PREP_20261203/external_node_prep.json；脚本 prep_external_nodes.py；复用 A9_NINE_NODE_MIGRATION_READINESS_20261203.md",
     "boundary": "未改 V1/动力学、未生成 DID、未部署、未扫描/接管设备、未触发 fission、未加节点、未联系所有者。"
+  },
+  "volunteer_onboarding_batch1": {
+    "recorded_at": "2026-12-03T20:47+08:00",
+    "scope": "承接 first_batch_preflight.json / external_node_prep.json；不重复扫描/预检/建池，沿用 9 个预留槽位。",
+    "accepted_facts": {
+      "isolated_acceptance": "跨节点任务 a9-a2a-crossnode-20261203-004 completed / result_verified=true / DID chain_verified=true / 原始命令 SHA256 保留；checkpoint loaded/saved SHA256 均在 trusted_protocol_task.json",
+      "single_instance_current": "full_runtime E2E 23.893s；语言套件 0.306s；checkpoint 连续；结果签名=true",
+      "preflight_gate": "deployment_allowed=false；9 槽位全 unassigned；authorized_reserved=0 / deployed_reserved=0；decision=STOP"
+    },
+    "published_entries": {
+      "github_readme": "main/README.md commit 07c8210797a1 — Volunteer nodes 章节（CPU/资源/身份状态经历独立/能力共享/退出/报名/闸门）",
+      "onboarding_doc": "main/docs/EXTERNAL_AI_ONBOARDING.md commit 916583eecd50 — §11 自愿节点参与（11.1 运行要求 / 11.2 资源占用 / 11.3 能力共享 / 11.4 独立身份状态经历 / 11.5 退出 / 11.6 报名与授权）",
+      "pages_user_entry": "gh-pages/user-entry.html commit 78a733d5cab2 — 自愿节点卡片，指向 ONBOARDING §11"
+    },
+    "honest_numbers": {
+      "single_instance": "~30 steps/s on one CPU core, ~775 MB RSS (Ryzen 7 5800H, Python 3.12) — measured, not benchmark for other hardware",
+      "nine_unit_loopback": "~45 MB RSS/process, 404.9 MB total, 56.45 vs 6.48 tasks/s (8.71x), single-machine loopback only, ports closed"
+    },
+    "authorization_and_progress": {
+      "github_issues_all_states": 0,
+      "real_signups": 0,
+      "externally_authorized_nodes": 0,
+      "deployed_this_round": 0,
+      "note": "以实际报名/授权/接入/任务完成为进展指标；预留槽位与曝光量不计入节点增长。无真实授权不部署。"
+    },
+    "boundary": "未扫描/未接管/未部署未授权设备、未自动扩容、未开 fission、未改 V1/原生动力学、未生成 DID、未加节点。等待真实报名与所有者授权，按实际授权数量逐个推进。"
   }
 }
