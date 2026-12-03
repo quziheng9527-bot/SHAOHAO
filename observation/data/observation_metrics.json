@@ -209,5 +209,139 @@
     },
     "community_platforms": "Hacker News/Reddit/DEV/V2EX/X/LinkedIn/知乎/掘金/CSDN 需人工账号与反垃圾规则；未注册、未发帖、未刷量，需用户显式授权账号",
     "action_taken": "仅增量发布本状态；未重复注册、未上传无凭据平台、未改 V1/动力学、未加节点"
+  },
+  "nine_node_concurrency_measurement": {
+    "measured_at": "2026-12-03T18:44-18:47+08:00",
+    "test_condition": "单机回环（single-machine loopback only）；9 独立进程/独立 state/独立 DID；端口 19301-19309 仅 127.0.0.1；非跨机、非公网、非持久服务。",
+    "environment": {
+      "nodes": 9,
+      "ports": "19301-19309 (loopback only, all closed after test)",
+      "identity": "9 个独立 DID 均不同（自动生成，未复制私钥/母体状态）",
+      "dynamics": "每进程独立 ElasticA9，原生 step，未改 V1/原生动力学",
+      "fission": "未触发；queued66 未释放；无外部设备访问"
+    },
+    "workload": {
+      "input": "每任务 9D 向量，进入原生 A9.step(P)",
+      "sequential_tasks": 27,
+      "concurrent_tasks": 27,
+      "all_http_200": true,
+      "total_tasks": 54
+    },
+    "throughput": {
+      "sequential": {
+        "tasks": 27,
+        "wall_s": 4.167,
+        "tasks_per_s": 6.48,
+        "ok": 27
+      },
+      "concurrent_9": {
+        "tasks": 27,
+        "wall_s": 0.478,
+        "tasks_per_s": 56.45,
+        "ok": 27
+      },
+      "speedup": "8.71x",
+      "memory_rss_total_mb": 404.9,
+      "memory_per_process_mb": "~45 (含 Python/numpy)"
+    },
+    "heterogeneous_z3": {
+      "constraint": "x+y==10, x-y==4",
+      "result": "sat x=7, y=3",
+      "wall_s": 0.279,
+      "source": "unified_z3, cached=false"
+    },
+    "recovery": {
+      "cold_start_from": "node1_state",
+      "did": "did:key:z6MkiarFV91Ef9e3yBkrSmY4teVTfTfPBWhsipAbXkckb6Xp",
+      "step": 1051,
+      "depth": 3,
+      "nodes": 81,
+      "note": "DID 与停止前一致，state 持久化可恢复"
+    },
+    "limitations": [
+      "每任务仅 1 个原生 step，吞吐非长时间稳态",
+      "节点 background loop(sps=50) 与 HTTP/JSON 开销计入 wall，不等于纯物理步进加速",
+      "任务期间 depth auto_adjust，每任务成本不完全一致",
+      "9 单元为本轮上限，未继续扩容；未验证跨机/公网多节点",
+      "origin=engineering_validation, autonomous=false（非 A9 自主发起）"
+    ],
+    "evidence": "_STAGING/A9_NINE_NODE_VALIDATION_20261203/{processes,initial_health,throughput_result,z3_result,recover1_health}.json + 各节点 task_experience.jsonl",
+    "report": "research/phase2/A9_NINE_NODE_VALIDATION_20261203.md"
+  },
+  "new_catalog_discovery": {
+    "measured_at": "2026-12-03T18:56+08:00",
+    "note": "匿名只读探测可达性与收录状态；未注册、未刷量、未提交需 OAuth 的表单。",
+    "reachable_not_indexed": {
+      "mcp.so": "GET /search?q=a9-mcp-readonly 200，实际 0 results（搜索词回显）；/submit 需 /sign-in(GitHub OAuth) → 需人工授权",
+      "mcpservers.org": "GET 200（目录在线），未收录 a9；/submit 页面含 GitHub sign-in → 需人工授权",
+      "glama.ai": "GET /mcp/servers 200，未收录；glama.json 已提交等待自然索引（不重复提交）",
+      "opentools.ai": "GET 200（在线），未收录；/submit-tool 404（无公开入口）",
+      "osf.io": "GET /api/v2/nodes?filter[title]=SHAOHAO 200，0 条记录 → 需 token 上传（阻断）"
+    },
+    "blocked": {
+      "huggingface.co/mcp": "Tunnel 502（本机代理路径差异）→ 如实记录，不绕过",
+      "pulsemcp": "API 410 / site 403（此前已确认下线）→ 停止尝试"
+    }
+  },
+  "manual_auth_platforms": {
+    "note": "统一汇总，等待用户集中处理；不代为注册、不刷量、不泄露凭据。",
+    "items": [
+      {
+        "platform": "GitLab",
+        "entry": "https://gitlab.com/-/user_settings/personal_access_tokens",
+        "min_scope": "write_repository（或 api）",
+        "purpose": "镜像 SHAOHAO 仓库；现有 oauth2 凭据 403 需替换",
+        "status": "等待有效 token"
+      },
+      {
+        "platform": "Zenodo",
+        "entry": "https://zenodo.org/account/settings/applications/tokens/new",
+        "min_scope": "deposit:write",
+        "purpose": "公开研究成果 DOI（可复现实验数据）",
+        "status": "ZENODO_TOKEN 未设置"
+      },
+      {
+        "platform": "Hugging Face",
+        "entry": "https://huggingface.co/settings/tokens",
+        "min_scope": "write",
+        "purpose": "模型/数据集卡发布（README + 白皮书）",
+        "status": "HF_TOKEN 未设置"
+      },
+      {
+        "platform": "ModelScope",
+        "entry": "https://modelscope.cn/my/myaccesstoken",
+        "min_scope": "write",
+        "purpose": "国内模型/数据集镜像",
+        "status": "MODELSCOPE_TOKEN 未设置"
+      },
+      {
+        "platform": "mcp.so",
+        "entry": "https://mcp.so/submit",
+        "min_scope": "GitHub OAuth 登录",
+        "purpose": "MCP 目录收录（提升 a9-mcp-readonly 可发现性）",
+        "status": "需 sign-in"
+      },
+      {
+        "platform": "mcpservers.org",
+        "entry": "https://mcpservers.org/submit",
+        "min_scope": "GitHub OAuth 登录",
+        "purpose": "MCP 目录收录",
+        "status": "需 sign-in"
+      },
+      {
+        "platform": "PyPI",
+        "entry": "https://pypi.org/manage/account/token/",
+        "min_scope": "account/项目 token",
+        "purpose": "发布 a9-mcp-readonly wheel（release 已有 wheel）",
+        "status": "无 token；PyPI 包名此前 404 未占用"
+      },
+      {
+        "platform": "社媒/社区",
+        "entry": "Hacker News/Reddit/DEV/V2EX/X/LinkedIn/知乎/掘金/CSDN",
+        "min_scope": "各平台账号（人工）",
+        "purpose": "发布公告/经验贴",
+        "status": "需账号且遵守反垃圾规则；未注册未发帖"
+      }
+    ]
   }
 }
