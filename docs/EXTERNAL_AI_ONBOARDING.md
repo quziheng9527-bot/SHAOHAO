@@ -583,3 +583,64 @@ A9_ENDPOINT=http://127.0.0.1:8791 a9-mcp-readonly
 
 The wheel is a protocol client; it does not ship the A9 runtime or endpoint source.
 
+
+---
+
+## 11. Volunteer node participation / 自愿节点参与
+
+**Status (2026-12-03):** 0 externally authorized nodes; first batch capped at 9; no deployment,
+no scanning, no takeover of unauthorized devices. This is an invitation and preparation path,
+not a claim of running external nodes.
+
+### 11.1 Runtime requirements / 运行要求
+
+| Item | Requirement |
+|---|---|
+| CPU | Ordinary CPU; no GPU required. Low-compute and heterogeneous hardware welcome |
+| Python | ≥ 3.10 with numpy (≥1.21,<3), PyJWT (≥2.3), cryptography (≥3.4) |
+| Model / API key | None. No repeated training; the dynamical system is fixed-structure |
+| Network | Outbound only for optional capability discovery; standalone mode is offline |
+| Package | Public R151 minimal-node components (whitelist assets); no private key provided |
+
+### 11.2 Resource use / 资源占用 (measured, not guaranteed)
+
+| Measurement | Value | Condition |
+|---|---|---|
+| Single instance | ~30 steps/s on one CPU core; ~775 MB RSS | Ryzen 7 5800H, Python 3.12 — not a benchmark for other hardware |
+| 9-unit loopback | ~45 MB RSS per process; 404.9 MB total; 56.45 tasks/s concurrent vs 6.48 sequential (8.71x) | 9 independent processes, loopback ports 19301–19309, closed after test; single-machine only |
+
+### 11.3 Capability sharing / 能力共享
+
+- The V1 unified collaboration protocol is unchanged. A node declares capabilities from its own
+  actual runtime; nothing is pre-claimed.
+- Shared: declared capability descriptors, signed task results, DID identity chain.
+- Not shared: private keys, mother-system state/checkpoint, raw local task experience.
+- Verified evidence format: task result carries `result_verified`, DID `chain_verified`,
+  original command `sha256`, and checkpoint loaded/saved `sha256` (see task
+  `a9-a2a-crossnode-20261203-004` in the public capability record).
+
+### 11.4 Identity / state / experience independence
+
+Each node self-generates its DID keypair in its own environment and keeps its own state and task
+experience. The network unifies the **protocol**, not the node state. No normalization is applied
+to identity, state, or experience.
+
+### 11.5 Withdrawal / 退出
+
+Stop your node process at any time and close/withdraw your issue. We do not hold your state. For
+the read-only MCP server: close stdin or kill the spawning client (no state); for a local A9
+endpoint: Ctrl+C; the package can be removed with `pip uninstall a9-mcp-readonly`. Withdrawal
+does not affect other nodes.
+
+### 11.6 How to volunteer / 报名与授权
+
+1. Open a GitHub issue with: hardware/CPU info, CPU-only or heterogeneous environment, intended
+   scope (light worker or full instance), and an **explicit authorization statement** naming the
+   resource owner and permitted use.
+2. Resource-preparation slots exist (up to 9) but are unassigned; candidates are not counted as
+   nodes until deployment.
+3. Deployment starts only after: (a) owner explicit authorization, (b) migration acceptance for
+   that scope, (c) equivalent authorization gate. Fission stays closed. We will not deploy to,
+   scan, or take over any device without authorization.
+4. Progress is measured by actual sign-ups, authorizations, connections and completed tasks —
+   not by reserved slots or exposure metrics.
