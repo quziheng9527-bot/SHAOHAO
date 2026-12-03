@@ -102,6 +102,21 @@ Download the Release ZIP, extract to a writable directory, run `启动少昊.bat
 
 
 
+
+## Measured parallel throughput (single-machine loopback, 2026-12-03)
+
+Nine independent R151-style units (separate processes, separate state, separate DID, loopback ports 19301–19309 only) ran 9D tasks through the native `step(P)` on CPU. This is a **single-machine loopback measurement, not a multi-host or public-network result**; all ports were closed after the run.
+
+| Mode | Tasks | Wall | Throughput | Result |
+|---|---:|---:|---:|---|
+| Sequential | 27 | 4.167 s | 6.48 tasks/s | 27/27 HTTP 200 |
+| 9-way concurrent | 27 | 0.478 s | 56.45 tasks/s | 27/27 HTTP 200 |
+| Speedup | — | — | **8.71x** | — |
+
+- **CPU only**, no GPU and no external model/API key; ~45 MB RSS per process, 404.9 MB total for 9 processes (includes Python + NumPy).
+- **Reproducible**: full evidence in the public research branch (`observation/data/observation_metrics.json` → `nine_node_concurrency_measurement`) and `research/phase2/A9_NINE_NODE_VALIDATION_20261203.md` in the observation worktree; cold restart from `node1_state` recovers the same DID at step 1051.
+- **Boundaries**: one native step per task; wall time includes background loop (sps=50) and HTTP/JSON overhead, so throughput is not pure step-rate acceleration; `depth` auto-adjusts during tasks; origin is `engineering_validation`, `autonomous=false`. Z3 heterogeneous check in the same run: `x+y==10, x-y==4` → `sat x=7, y=3` in 0.279 s.
+
 ## What does not run here
 
 
