@@ -181,5 +181,33 @@
       "blocker_resolution": "prior unauthorized was missing X-A9-Token; fixed by reusing existing token, no code change",
       "note": "external users run their own node per README/INSTALL_MCP; this loopback API is not public-bound"
     }
+  },
+  "global_platform_reach": {
+    "measured_at": "2026-12-03T18:43+08:00",
+    "note": "匿名实测；只登记真实状态。已在线=可复用，无凭据/需审核=阻断，不注册不刷量。",
+    "live_reusable": {
+      "github_repo": "https://github.com/quziheng9527-bot/SHAOHAO (public, main ec92142)",
+      "github_pages": "https://quziheng9527-bot.github.io/SHAOHAO/ (200, status=built)",
+      "github_pages_entry": "https://quziheng9527-bot.github.io/SHAOHAO/user-entry.html (200/15206B)",
+      "github_pages_llms": "https://quziheng9527-bot.github.io/SHAOHAO/llms.txt (200/6194B)",
+      "mcp_registry": "io.github.quziheng9527-bot/a9-mcp-readonly v1.0.0 active (search 200)",
+      "release_v1_1_4": "https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.4 (200, 11 assets)"
+    },
+    "content_coverage": "统一发布特点全部覆盖：CPU 原生动力学/9D/弹性/独立运行/Z3/MCP/Compute API/授权分布/可复现。Z3+compute 在 topics/06_cpu_reasoning.html、platform.html；llms.txt 经 library 索引。无需重写。",
+    "blockers_no_credentials": {
+      "zenodo": "匿名 API 200 可达，无 SHAOHAO 记录；ZENODO_TOKEN 未设置 → 未上传",
+      "huggingface": "HF_TOKEN/HUGGINGFACE_TOKEN 未设置 → 未上传",
+      "modelscope": "MODELSCOPE_TOKEN 未设置 → 未上传",
+      "gitlab_gitee_codeberg": "无对应 git 凭据 → 未镜像",
+      "pypi_npm_docker": "无发布 token → 未上传（MCPB/wheel 已在 GitHub release 可获取）"
+    },
+    "platform_state": {
+      "pulsemcp_api": "HTTP 410 Gone (服务下线) → 停止尝试",
+      "pulsemcp_site": "HTTP 403 Forbidden → 不绕过",
+      "glama": "API 200 可达但尚未索引 a9-mcp-readonly；glama.json 已提交，等待自然索引",
+      "smithery": "此前确认停止 API/CLI/账号服务，停止研究"
+    },
+    "community_platforms": "Hacker News/Reddit/DEV/V2EX/X/LinkedIn/知乎/掘金/CSDN 需人工账号与反垃圾规则；未注册、未发帖、未刷量，需用户显式授权账号",
+    "action_taken": "仅增量发布本状态；未重复注册、未上传无凭据平台、未改 V1/动力学、未加节点"
   }
 }
