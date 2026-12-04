@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "default_run_mode": "on_demand",
+  "allow_continuous_dynamics": false,
+  "accepted_checkpoint_schemas": [
+    "a9-full-resume-checkpoint-v1"
+  ],
+  "capacity": {
+    "min_free_bytes": 5368709120,
+    "critical_free_bytes": 2147483648,
+    "max_used_percent": 90,
+    "max_managed_bytes": 10737418240,
+    "max_archive_bytes": 3221225472
+  },
+  "retention": {
+    "keep_checkpoints": 200,
+    "keep_traces": 50,
+    "keep_archived_checkpoints": 100,
+    "keep_archived_traces": 500,
+    "hot_window_steps": 50000,
+    "milestone_globs": [
+      "*milestone*.json",
+      "mdgeom_task_checkpoint_step*.json"
+    ],
+    "archive_batch": 5
+  },
+  "offload": {
+    "enabled": false,
+    "dir": "",
+    "require_different_filesystem": true,
+    "allow_same_device_for_testing": false,
+    "verify_before_delete": true
+  },
+  "layout": {
+    "checkpoint_glob": "a9_resident_cp_*.json",
+    "trace_glob": "a9_resident/traces/segment_*.jsonl",
+    "archive_dir": "a9_resident/archive",
+    "ledger_globs": [
+      "a9_resident/*_ledger.jsonl",
+      "a9_resident/experience*.jsonl",
+      "a9_resident/task_experience*.jsonl",
+      "a9_resident/verified_*.json"
+    ]
+  },
+  "safe_stop": {
+    "write_status": true,
+    "status_file": "a9_resident_status.json",
+    "restart_policy": "manual"
+  }
+}
