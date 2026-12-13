@@ -2,6 +2,8 @@
 
 **Latest public release: v1.1.4** — https://github.com/quziheng9527-bot/SHAOHAO/releases/tag/v1.1.4
 
+**Public baseline (2026-12-13):** v1.1.4 remains the latest independently released package. No post-v1.1.4 capability is claimed here until its evidence, reproducibility, and publication scope have been reviewed. Internal runtime state, private research records, credentials, and collaborator traces are excluded from public releases.
+
 
 
 作者：屈登飞
@@ -199,7 +201,7 @@ AGENTS.md     instructions for coding agents
 
 
 
-- Tagged public release: **v1.1.2** (2026-12-01).
+- Latest release-layer version: **v1.1.4** (2026-12-02); R151 remains the v1.1.2 research-node baseline.
 
 - R151 core SHA256: `d7bea02090e9c6b3f284797f618da58d40f9d83c00a16bd2032254b620a01772`.
 
